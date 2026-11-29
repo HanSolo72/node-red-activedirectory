@@ -1,0 +1,25 @@
+<script type="text/x-red" data-help-name="ms-ad-config">
+<p>Verbindung: LDAPS (Standard) oder LDAP auswählen. Domain, DC-Hostname oder IPv4-Adresse ohne Protokoll und Port eingeben. Port leer lassen für 636 (LDAPS) oder 389 (LDAP), sonst 1–65535. Alte URL-Konfigurationen werden nicht übernommen; die neuen Felder müssen ausgefüllt werden. Eigene TLS-Optionen ersetzen nicht die Protokollauswahl.</p>
+<p>Gemeinsame Verbindungskonfiguration für Microsoft Active Directory über LDAP oder LDAPS.</p>
+<h3>Details</h3>
+<dl class="message-properties">
+  <dt>Protokoll / Domain / DC / Port</dt><dd>LDAP oder LDAPS wählen, Host separat eingeben und optional den Standardport überschreiben.</dd>
+  <dt>Benutzername / Passwort <span class="property-type">Anmeldedaten</span></dt><dd>Bind-Konto für Such- und Schreib-Nodes. UPN, DOMAIN\Benutzer und Distinguished Name werden unverändert verwendet. Ein kurzer sAMAccountName wird vor dem Bind um die ermittelte DNS-Domäne ergänzt, zum Beispiel alice zu alice@example.com. Die Domäne stammt aus der DC-Erkennung, der Base DN oder RootDSE; bei fehlender Zuordnung einen qualifizierten Namen verwenden. Nach einem abgelehnten Passwort werden keine alternativen Namen versucht. Die Authentifizierung eines Endbenutzers verwendet dagegen die Anmeldedaten, die dem Node „Authentifizieren“ übergeben werden.</dd>
+  <dt>Base DN <span class="property-type">string</span></dt><dd>Suchbasis im Verzeichnis. Ist das Feld leer, versucht das Paket <code>defaultNamingContext</code> über RootDSE automatisch zu ermitteln.</dd>
+  <dt>TLS / CA-Zertifikat <span class="property-type">Sicherheit</span></dt><dd>Steuert die Zertifikatsprüfung für LDAPS. Ein vertrauenswürdiges CA-Zertifikat ist dem Abschalten der Prüfung vorzuziehen.</dd>
+</dl>
+<p>Im Feld Domain / DC kann die DNS-Domäne stehen, zum Beispiel <code>example.com</code>. Die automatische SRV-Erkennung verbindet zu den DC-Namen und prüft deren Zertifikatsnamen. Bei Transportfehlern werden weitere erkannte DCs versucht; TLS Name sollte dabei normalerweise leer bleiben.</p>
+<p>Unter Windows kann Node.js ab 22.15 mit <code>--use-system-ca</code> den Windows-Zertifikatsstore nutzen. Node-RED mit dieser Node.js-Startoption starten; ab 22.19 ist alternativ <code>NODE_USE_SYSTEM_CA=1</code> möglich. Maßgeblich ist das Konto des Node-RED-Prozesses, insbesondere bei Windows-Diensten. Ältere Versionen benötigen einen PEM-CA-Pfad oder <code>NODE_EXTRA_CA_CERTS</code>. Explizite CA-Felder ersetzen die Standard-CA-Liste. Zertifikatsprüfung einschalten; private Schlüssel werden nicht benötigt.</p>
+<h3>Verbindungstest</h3>
+<p>Im Editor kann die konfigurierte Verbindung einschließlich Bind-Konto getestet werden. Ein erfolgreicher Test bestätigt zusätzlich, dass das Verzeichnis abgefragt werden kann.</p>
+<h3>TLS-Einstellungen</h3>
+<p>Optional. Wenn leer, versuchen die Nodes, die Base DN automatisch über RootDSE zu erkennen.</p>
+<p>Aktiviert eigene TLS-Einstellungen für LDAPS, etwa Zertifikatsprüfung, TLS-Name, direkt eingefügtes CA-Zertifikat oder CA-Zertifikatspfad. Bei deaktivierter Option verwendet LDAPS die TLS-Standardeinstellungen von Node.js einschließlich seines aktiven Zertifikatsspeichers.</p>
+<p>Optionaler Override für den Hostnamen, der bei TLS/SNI und bei der Zertifikatsprüfung verwendet wird.
+    Nur verwenden, wenn Domain / DC einen Alias, Kurznamen oder eine IP-Adresse enthält.
+    In den meisten Umgebungen kann dieses Feld leer bleiben.</p>
+<p>Sie können CA-Zertifikate im PEM-Format über <strong>CA Cert</strong>, <strong>CA Cert Path</strong> oder beide Felder angeben. Sind beide Felder ausgefüllt, verwendet Node.js die Zertifikate aus beiden Quellen gemeinsam. Die angegebenen Zertifikate ersetzen für diese Verbindung die Standard-CA-Liste von Node.js. Die Datei muss für den Node-RED-Prozess lesbar sein. Keinen privaten Schlüssel einfügen oder referenzieren.</p>
+<h3>Gruppierte Einstellungen</h3><p>Die TLS-Felder erscheinen bei aktivierten eigenen TLS-Optionen. Ausblenden erhält die gespeicherten Werte. Verbindungstest und Anmeldedaten bleiben zugänglich.</p>
+
+<p>Nachrichten können TLS-Einstellungen nicht überschreiben. <code>msg.tlsOptions</code> wird ignoriert; TLS wird ausschließlich hier konfiguriert.</p>
+</script>

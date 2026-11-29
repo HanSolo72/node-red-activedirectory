@@ -1,0 +1,165 @@
+.hansolo-ad-checkbox-row {
+  margin-top: 0;
+  clear: both;
+}
+
+.hansolo-ad-checkbox-row > label:first-child {
+  display: block;
+  width: auto !important;
+  margin-bottom: 4px;
+  white-space: normal;
+}
+
+.hansolo-ad-checkbox-label {
+  display: flex !important;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100% !important;
+  margin: 0;
+  line-height: 1.4;
+  white-space: normal;
+}
+
+.hansolo-ad-checkbox-label input[type="checkbox"] {
+  flex: 0 0 auto;
+  width: auto !important;
+  margin: 3px 0 0 0;
+  vertical-align: top;
+}
+
+.hansolo-ad-checkbox-label span {
+  display: inline-block;
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: normal;
+}
+
+.hansolo-ad-certificate {
+  font-family: monospace;
+}
+
+/* Fill the form without inflating Node-RED's initial dialog minimum width. */
+.form-tips.hansolo-ad-form-tips {
+  width: 0 !important;
+  min-width: 100%;
+  max-width: none !important;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+.hansolo-ad-advanced-settings {
+  margin: 12px 0;
+}
+
+.hansolo-ad-advanced-settings > summary {
+  cursor: pointer;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+/* Fixed labels and flexible controls keep each inline row right-aligned. */
+.form-row.hansolo-ad-inline-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.hansolo-ad-inline-row > label {
+  flex: 0 0 150px;
+  margin-bottom: 0;
+  white-space: normal;
+}
+
+.hansolo-ad-inline-row > input,
+.hansolo-ad-inline-row > textarea,
+.hansolo-ad-inline-row > select,
+.hansolo-ad-inline-row > div {
+  flex: 1 1 0;
+  width: 0 !important;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Node-RED wraps the config select and its buttons in an inline-flex div. */
+.hansolo-ad-inline-row > div > select {
+  flex: 1 1 0;
+  width: 0 !important;
+  min-width: 0;
+}
+
+.hansolo-ad-inline-row .red-ui-button {
+  flex: 0 0 auto;
+}
+
+.hansolo-ad-message-summary,
+.hansolo-ad-safety-note {
+  width: 0;
+  min-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  margin: 12px 0;
+  line-height: 1.5;
+}
+
+.hansolo-ad-message-summary code {
+  white-space: normal;
+}
+
+/* Theme colours, native legends and compact spacing keep groups unobtrusive. */
+.hansolo-ad-group,
+form fieldset.hansolo-ad-group {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  margin: 12px 0 16px;
+  padding: 8px 12px 4px;
+  border: 1px solid var(--red-ui-secondary-border-color, #ccc);
+  border-radius: 4px;
+}
+
+.hansolo-ad-group > legend {
+  width: auto;
+  margin: 0;
+  padding: 0 6px;
+  border: 0;
+  color: inherit;
+  font-size: 1em;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+details.hansolo-ad-group {
+  padding: 10px 12px;
+}
+
+.hansolo-ad-group > summary {
+  cursor: pointer;
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.hansolo-ad-group[open] > summary {
+  margin-bottom: 12px;
+}
+
+.hansolo-ad-group .form-row {
+  margin-bottom: 10px;
+}
+
+.hansolo-ad-group .hansolo-ad-checkbox-label {
+  margin-bottom: 0;
+}
+
+.hansolo-ad-dependent-note {
+  margin: 0 0 10px;
+  font-size: 0.9em;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.hansolo-ad-group[hidden],
+.hansolo-ad-group [hidden],
+.hansolo-ad-message-summary [hidden] {
+  display: none !important;
+}

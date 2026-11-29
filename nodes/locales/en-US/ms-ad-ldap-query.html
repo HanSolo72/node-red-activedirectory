@@ -1,0 +1,34 @@
+<script type="text/x-red" data-help-name="ms-ad-ldap-query">
+<p>Runs a raw LDAP search against Active Directory. This is the expert node for custom LDAP filters.</p>
+<h3>Input</h3>
+<dl class="message-properties">
+  <dt>ad.query <span class="property-type">string</span></dt><dd>Default LDAP-filter input. The property path is configurable.</dd>
+  <dt class="optional">ad.baseDN <span class="property-type">string</span></dt><dd>Overrides the configured Base DN for this message.</dd>
+  <dt class="optional">ad.scope <span class="property-type">string</span></dt><dd>Fixed override for the configured scope: <code>base</code>, <code>one</code> or <code>sub</code>.</dd>
+  <dt class="optional">ad.attributes <span class="property-type">array | string</span></dt><dd>Fixed override for the configured attributes.</dd>
+  <dt class="optional">ad.paged / ad.pageSize / ad.sizeLimit / ad.timeLimit <span class="property-type">boolean | number</span></dt><dd>Overrides paging, page size, size limit and time limit (seconds) for this message. Missing properties retain the configured values.</dd>
+<dt class="optional">ad.includeErrorDetails <span class="property-type">boolean</span></dt><dd>Set <code>msg.ad.includeErrorDetails = true</code> to include technical error details; disabled by default. Details may contain internal directory information.</dd>
+</dl>
+<h3>Output</h3>
+<p>On errors, <code>msg.error</code> is also set. The result additionally contains <code>error</code> at the configured output path (default <code>msg.payload.error</code>). <code>msg.error</code> remains fixed even with a custom output path.</p>
+<dl class="message-properties">
+  <dt>payload.success <span class="property-type">boolean</span></dt><dd><code>true</code> when the LDAP search completed successfully.</dd>
+  <dt>payload.operation <span class="property-type">string</span></dt><dd>Always <code>ldapQuery</code>.</dd>
+  <dt>payload.users / groups / computers / contacts / organizationalUnits / other / all <span class="property-type">array</span></dt><dd>Classified LDAP search results.</dd>
+</dl>
+<p>Paged search, page size, size limit and time limit are configurable.</p>
+<p>RFC4515 hexadecimal escapes preserve assertion bytes, including binary objectSid/objectGUID filters and escaped UTF-8 characters. Result SIDs and GUIDs are normalized to readable strings.</p>
+<h3>Common configuration</h3>
+<p>Base DN precedence: <code>msg.ad.baseDN</code>, node Base DN, Config Base DN, then automatic RootDSE detection.</p>
+<h3>Configuration and message values</h3>
+<p>Query is read from the selected input path (default <code>msg.ad.query</code>). Search scope can be <code>base</code>, <code>one</code> or <code>sub</code> and is overridden only by <code>msg.ad.scope</code>.</p>
+<p>Comma-separated LDAP attribute names. <code>msg.ad.attributes</code> overrides this list for this message and accepts an array or a comma-separated string.</p>
+<h3>Input and output paths</h3>
+<p>Default inputs: <code>msg.ad.query</code>. Enable alternatives under <b>Advanced settings → Use custom input paths</b>. Stored custom input paths are ignored when this option is off. Empty fields use their respective defaults.</p>
+<p>Enter a path relative to <code>msg</code>, such as <code>payload.username</code>, not a username, password or other input value. An initial <code>msg.</code> is optional. Malformed active paths are marked invalid in the editor.</p>
+<p>The <b>Output path</b> is independent and remains effective when custom input paths are off. An empty field means <code>msg.payload</code>. Use <code>ad.result</code> to retain the original payload. The compact path display in the dialog shows the effective paths.</p>
+<h3>Grouped settings</h3>
+<p>Group boxes collect related settings. Dependent fields follow the current editor configuration; hiding them preserves their saved values. Message overrides still apply at runtime. Temporarily enable the controlling option to edit an inactive fallback value.</p>
+<p>Page size is shown only with paging enabled. Size and time limits apply independently.</p>
+<p>TLS options come exclusively from the AD configuration; without custom TLS settings, Node.js defaults apply. <code>msg.tlsOptions</code> is ignored and removed before forwarding.</p>
+</script>

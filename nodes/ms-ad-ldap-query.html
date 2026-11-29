@@ -1,0 +1,152 @@
+<script type="text/javascript" src="resources/@hansolo72/node-red-activedirectory/hansolo-ad-editor.js"></script>
+<link rel="stylesheet" href="resources/@hansolo72/node-red-activedirectory/hansolo-ad-editor.css">
+<script type="text/javascript">
+(function () {
+
+    RED.nodes.registerType('ms-ad-ldap-query', {
+      category: 'Active Directory',
+      color: '#0E9EFF',
+      defaults: {
+        name: {
+          value: ""
+        },
+        configName: {
+          value: "",
+          type: "ms-ad-config"
+        },
+        baseDN: {
+          value: ""
+        },
+        customInputPaths: {
+          value: false
+        },
+        queryProperty: {
+          value: "",
+          validate: HanSoloAdEditor.validateInputPath
+        },
+        outputProperty: {
+          value: "",
+          validate: HanSoloAdEditor.validatePath
+        },
+        attributes: {
+          value: ""
+        },
+        scope: {
+          value: "sub"
+        },
+        sizeLimit: {
+          value: ""
+        },
+        timeLimit: {
+          value: ""
+        },
+        paged: {
+          value: false
+        },
+        pageSize: {
+          value: "1000"
+        }
+      },
+      inputs: 1,
+      outputs: 1,
+      icon: "font-awesome/fa-sitemap",
+      paletteLabel: HanSoloAdEditor.text("ms-ad-ldap-query", "palette.ldap_query", "LDAP query"),
+      label: function () {
+        return this.name || HanSoloAdEditor.text("ms-ad-ldap-query", "palette.ldap_query", "LDAP query");
+      },
+      oneditprepare: function () {
+        HanSoloAdEditor.prepareInputPaths(this);
+        HanSoloAdEditor.prepareDependencies("ms-ad-ldap-query");
+      },
+      oneditsave: HanSoloAdEditor.finishInputPaths,
+      oneditcancel: HanSoloAdEditor.finishInputPaths
+    });
+})();
+</script>
+
+<script type="text/x-red" data-template-name="ms-ad-ldap-query">
+  <div class="form-row hansolo-ad-inline-row">
+    <label for="node-input-name" data-i18n="[html]hansoloAd.labels.name"><i class="fa fa-tag"></i> Name</label>
+    <input type="text" id="node-input-name" placeholder="Name" data-i18n="[placeholder]hansoloAd.placeholders.name">
+  </div>
+
+  <fieldset class="hansolo-ad-group">
+    <legend data-i18n="[html]hansoloAd.headings.active_directory">Active Directory</legend>
+    <div class="form-row hansolo-ad-inline-row">
+      <label for="node-input-configName" data-i18n="[html]hansoloAd.labels.config"><i class="fa fa-cog"></i> Config</label>
+      <input type="text" id="node-input-configName">
+    </div>
+
+    <div class="form-row hansolo-ad-inline-row">
+      <label for="node-input-baseDN" data-i18n="[html]hansoloAd.labels.base_dn"><i class="fa fa-sitemap"></i> Base DN</label>
+      <input type="text" id="node-input-baseDN" placeholder="DC=example,DC=com (optional, auto-detected if empty)" data-i18n="[placeholder]hansoloAd.placeholders.dc_example_dc_com_optional_auto_detected_if_empty">
+    </div>
+  </fieldset>
+
+  <fieldset class="hansolo-ad-group">
+    <legend data-i18n="[html]hansoloAd.headings.query">Query</legend>
+    <div class="form-row hansolo-ad-inline-row">
+      <label for="node-input-scope" data-i18n="[html]hansoloAd.labels.search_scope"><i class="fa fa-level-down"></i> Search scope</label>
+      <select id="node-input-scope">
+        <option value="base" data-i18n="hansoloAd.options.base">base</option>
+        <option value="one" data-i18n="hansoloAd.options.one">one</option>
+        <option value="sub" data-i18n="hansoloAd.options.sub">sub</option>
+      </select>
+    </div>
+  </fieldset>
+
+  <fieldset class="hansolo-ad-group">
+    <legend data-i18n="[html]hansoloAd.headings.attributes_and_limits">Attributes and limits</legend>
+    <div class="form-row hansolo-ad-inline-row">
+      <label for="node-input-attributes" data-i18n="[html]hansoloAd.labels.attributes"><i class="fa fa-list"></i> Attributes</label>
+      <input type="text" id="node-input-attributes" placeholder="displayName, mail, department" data-i18n="[placeholder]hansoloAd.placeholders.displayname_mail_department">
+    </div>
+
+    <div class="form-row hansolo-ad-inline-row">
+      <label for="node-input-sizeLimit" data-i18n="[html]hansoloAd.labels.size_limit"><i class="fa fa-hashtag"></i> Size limit</label>
+      <input type="number" id="node-input-sizeLimit" min="0" placeholder="0 = server/default" data-i18n="[placeholder]hansoloAd.placeholders.0_server_default">
+    </div>
+
+    <div class="form-row hansolo-ad-inline-row">
+      <label for="node-input-timeLimit" data-i18n="[html]hansoloAd.labels.time_limit"><i class="fa fa-clock-o"></i> Time limit</label>
+      <input type="number" id="node-input-timeLimit" min="0" placeholder="seconds, 0 = server/default" data-i18n="[placeholder]hansoloAd.placeholders.seconds_0_server_default">
+    </div>
+
+    <div class="form-row hansolo-ad-checkbox-row">
+      <label class="hansolo-ad-checkbox-label" for="node-input-paged">
+        <input type="checkbox" id="node-input-paged">
+        <span data-i18n="hansoloAd.texts.use_paged_ldap_search">Use paged LDAP search</span>
+      </label>
+    </div>
+
+    <div class="form-row hansolo-ad-inline-row" data-ad-visible="pageSize">
+      <label for="node-input-pageSize" data-i18n="[html]hansoloAd.labels.page_size"><i class="fa fa-list-ol"></i> Page size</label>
+      <input type="number" id="node-input-pageSize" min="1" placeholder="1000" data-i18n="[placeholder]hansoloAd.placeholders.1000">
+    </div>
+  </fieldset>
+
+  <div class="hansolo-ad-message-summary">
+    <div><span data-i18n="hansoloAd.texts.input_paths">Input:</span> <span><code class="hansolo-ad-input-path" data-input-property="queryProperty" data-default-path="ad.query">msg.ad.query</code></span></div>
+    <div><span data-i18n="hansoloAd.texts.output_path">Result in:</span> <code class="hansolo-ad-output-path">msg.payload</code></div>
+  </div>
+
+  <details id="hansolo-ad-advanced-settings" class="hansolo-ad-group hansolo-ad-advanced-settings">
+    <summary data-i18n="hansoloAd.headings.advanced_settings">Advanced settings</summary>
+    <div class="form-row hansolo-ad-checkbox-row">
+      <label class="hansolo-ad-checkbox-label" for="node-input-customInputPaths">
+        <input type="checkbox" id="node-input-customInputPaths">
+        <span data-i18n="hansoloAd.texts.use_custom_input_paths">Use custom input paths</span>
+      </label>
+    </div>
+    <div id="hansolo-ad-custom-input-paths" hidden>
+      <div class="form-row hansolo-ad-inline-row">
+        <label for="node-input-queryProperty" data-i18n="[html]hansoloAd.labels.query_property"><i class="fa fa-search"></i> Message path to query</label>
+        <input type="text" id="node-input-queryProperty" placeholder="ad.query" data-i18n="[placeholder]hansoloAd.placeholders.ad_query">
+      </div>
+    </div>
+    <div class="form-row hansolo-ad-inline-row">
+      <label for="node-input-outputProperty" data-i18n="[html]hansoloAd.labels.output_property"><i class="fa fa-share-square-o"></i> Output path</label>
+      <input type="text" id="node-input-outputProperty" placeholder="payload" data-i18n="[placeholder]hansoloAd.placeholders.payload">
+    </div>
+  </details>
+</script>

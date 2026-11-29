@@ -1,0 +1,327 @@
+{
+  "hansoloAd": {
+    "errors": {
+      "ACCOUNT_DISABLED": {
+        "hint": "Aktivieren Sie das Konto, bevor eine Anmeldung möglich ist.",
+        "message": "Das Konto ist deaktiviert."
+      },
+      "ACCOUNT_EXPIRED": {
+        "hint": "Prüfen Sie die Kontoablauf-Einstellungen in Active Directory.",
+        "message": "Das Konto ist abgelaufen."
+      },
+      "ACCOUNT_LOCKED": {
+        "hint": "Entsperren Sie das Konto, bevor eine Anmeldung möglich ist.",
+        "message": "Das Konto ist gesperrt."
+      },
+      "AMBIGUOUS_GROUP_NAME": {
+        "hint": "Verwenden Sie einen distinguishedName oder einen eindeutigeren Gruppensuchwert.",
+        "message": "Der Gruppenname ist mehrdeutig."
+      },
+      "AMBIGUOUS_OBJECT_LOOKUP": {
+        "hint": "Verwenden Sie einen eindeutigeren Suchwert oder distinguishedName.",
+        "message": "Objektsuche ist mehrdeutig."
+      },
+      "AMBIGUOUS_USER_INPUT": {
+        "hint": "Verwenden Sie userPrincipalName oder distinguishedName.",
+        "message": "Die Benutzereingabe ist mehrdeutig."
+      },
+      "AUTHENTICATED_NOT_AUTHORIZED": {
+        "hint": "Der Benutzer wurde erfolgreich authentifiziert, ist aber kein Mitglied der erforderlichen Gruppe.",
+        "message": "Authentifiziert, aber nicht autorisiert."
+      },
+      "AUTHENTICATION_FAILED": {
+        "hint": "Prüfen Sie Benutzername und Passwort.",
+        "message": "Authentifizierung fehlgeschlagen."
+      },
+      "BASE_DN_MISSING": {
+        "hint": "Konfigurieren Sie die Base DN manuell oder prüfen Sie Zugriff auf RootDSE/defaultNamingContext.",
+        "message": "Die Base DN konnte nicht ermittelt werden."
+      },
+      "CONFIGURATION_ERROR": {
+        "hint": "Wählen Sie einen gültigen AD-Config-Node und prüfen Sie die Konfiguration.",
+        "message": "Die Active-Directory-Konfiguration ist ungültig."
+      },
+      "GROUP_NOT_FOUND": {
+        "hint": "Prüfen Sie Gruppenname, sAMAccountName, cn oder distinguishedName.",
+        "message": "Gruppe nicht gefunden."
+      },
+      "INVALID_CREDENTIALS": {
+        "hint": "Prüfen Sie Benutzername und Passwort.",
+        "message": "Ungültiger Benutzername oder ungültiges Passwort."
+      },
+      "LDAP_CONNECTION_REFUSED": {
+        "hint": "Prüfen Sie Host, Port, Firewall und ob LDAP oder LDAPS lauscht.",
+        "message": "Die LDAP-Verbindung wurde abgelehnt."
+      },
+      "LDAP_CONNECTION_TIMEOUT": {
+        "hint": "Prüfen Sie Netzwerkverbindung und Firewall-Regeln.",
+        "message": "Zeitüberschreitung bei der LDAP-Verbindung."
+      },
+      "LDAP_DNS_ERROR": {
+        "hint": "Prüfen Sie die DNS-Auflösung auf dem Node-RED-Server.",
+        "message": "Der LDAP-Servername konnte nicht aufgelöst werden."
+      },
+      "LDAP_ERROR": {
+        "hint": "Prüfen Sie die technischen Details oder aktivieren Sie msg.ad.includeErrorDetails für Rohfehlerdaten.",
+        "message": "LDAP-Operation fehlgeschlagen."
+      },
+      "LDAP_REFERRAL_ERROR": {
+        "hint": "Verwenden Sie eine domänenspezifische Base DN oder verbinden Sie mit dem passenden Domain Controller.",
+        "message": "LDAP-Referral konnte nicht verfolgt werden."
+      },
+      "LDAP_TLS_CERTIFICATE_ERROR": {
+        "hint": "Prüfen Sie CA-Zertifikat, CA-Zertifikatspfad, TLS-Name und das Zertifikat des Domain Controllers.",
+        "message": "Die TLS-Zertifikatsprüfung ist fehlgeschlagen."
+      },
+      "LOGON_TIME_RESTRICTION": {
+        "hint": "Prüfen Sie die AD-Anmeldezeiten des Benutzers.",
+        "message": "Der Benutzer darf sich zu dieser Zeit nicht anmelden."
+      },
+      "LOGON_WORKSTATION_RESTRICTION": {
+        "hint": "Prüfen Sie die AD-Anmeldearbeitsstationen des Benutzers.",
+        "message": "Der Benutzer darf sich von diesem Computer nicht anmelden."
+      },
+      "MISSING_CREDENTIALS": {
+        "hint": "Übergeben Sie Benutzername und Passwort in msg.ad.username und msg.ad.password oder in den aktivierten eigenen Eingabepfaden.",
+        "message": "Benutzername und Passwort sind erforderlich."
+      },
+      "MISSING_INPUT": {
+        "hint": "Prüfen Sie die Eingabewerte unter den im Dialog angezeigten Nachrichtenpfaden.",
+        "message": "Erforderliche Eingabe fehlt."
+      },
+      "MISSING_QUERY": {
+        "hint": "Übergeben Sie den LDAP-Filter in msg.ad.query oder im aktivierten eigenen Eingabepfad.",
+        "message": "LDAP-Abfrage ist erforderlich."
+      },
+      "MISSING_SEARCH_VALUE": {
+        "hint": "Übergeben Sie den Suchwert in msg.ad.searchValue oder im aktivierten eigenen Eingabepfad.",
+        "message": "Suchwert ist erforderlich."
+      },
+      "OBJECT_NOT_FOUND": {
+        "hint": "Prüfen Sie Objekttyp, Suchfeld, Suchwert und Base DN.",
+        "message": "Objekt nicht gefunden."
+      },
+      "PASSWORD_EXPIRED": {
+        "hint": "Der Benutzer muss das Passwort vor der Anmeldung ändern.",
+        "message": "Das Passwort ist abgelaufen."
+      },
+      "PASSWORD_MUST_CHANGE": {
+        "hint": "Der Benutzer muss ein neues Passwort setzen, bevor eine Anmeldung möglich ist.",
+        "message": "Das Passwort muss vor der Anmeldung geändert werden."
+      },
+      "USER_NOT_FOUND": {
+        "hint": "Prüfen Sie Benutzername, UPN oder distinguishedName.",
+        "message": "Benutzer nicht gefunden."
+      },
+      "ACCOUNT_RESTRICTION": {
+        "message": "Kontoeinschränkungen verhindern diese Anmeldung.",
+        "hint": "Prüfen Sie Kontoeinschränkungen, Authentifizierungsrichtlinien, Tiering-Einschränkungen, Protected Users, NTLM-Einschränkungen und Netzwerk-Anmeldebeschränkungen."
+      },
+      "USER_ACCOUNT_CONTROL_UNAVAILABLE": {
+        "message": "Das erforderliche Active-Directory-Attribut userAccountControl konnte nicht gelesen werden.",
+        "hint": "Prüfen Sie, ob das in der AD-Konfiguration verwendete Konto Leserechte auf userAccountControl des Zielbenutzers besitzt."
+      },
+      "LOCKOUT_TIME_UNAVAILABLE": {
+        "message": "Das erforderliche Active-Directory-Attribut lockoutTime konnte nicht gelesen werden.",
+        "hint": "Prüfen Sie, ob das in der AD-Konfiguration verwendete Konto Leserechte auf lockoutTime des Zielbenutzers besitzt."
+      },
+      "INSUFFICIENT_ACCESS_RIGHTS": {
+        "message": "Das konfigurierte Active-Directory-Konto besitzt nicht die erforderlichen Berechtigungen für diese Operation.",
+        "hint": "Verwenden Sie eine AD-Konfiguration, deren Bind-Konto die benötigten Lese- bzw. Schreibrechte auf das Zielobjekt und das betroffene Attribut besitzt."
+      }
+    },
+    "headings": {
+      "account_status": "Kontostatus",
+      "active_directory": "Active Directory",
+      "computer_output": "Computerausgabe",
+      "configuration_and_message_overrides": "Konfiguration und Message-Overrides",
+      "evaluation": "Auswertung",
+      "group_analysis": "Gruppenanalyse",
+      "group_details": "Gruppendetails",
+      "group_output": "Gruppenausgabe",
+      "input": "Eingabe",
+      "lookup": "Suche",
+      "manager_and_direct_reports": "Vorgesetzter und direkt unterstellte Benutzer",
+      "no_match": "Kein Treffer",
+      "node_configuration": "Node-Konfiguration",
+      "object_lookup_as_resolve_dn_replacement": "Objektsuche als Resolve-DN-Ersatz",
+      "organization": "Organisation",
+      "output": "Ausgabe",
+      "password_expiration": "Passwortablauf",
+      "raw_data": "Rohdaten",
+      "require_exactly_one": "Genau ein Ergebnis",
+      "stale_status_and_summary": "Inaktivitätsstatus und Zusammenfassung",
+      "user_status": "Benutzerstatus",
+      "advanced_settings": "Erweiterte Einstellungen"
+    },
+    "labelRuntime": {
+      "computer_lookup": "Computersuche",
+      "contact_lookup": "Kontaktsuche",
+      "group_lookup": "Gruppensuche",
+      "ldap_filter_lookup": "LDAP-Filter-Suche",
+      "ou_lookup": "OU-Suche",
+      "user_lookup": "Benutzersuche"
+    },
+    "labels": {
+      "account_status": "<i class=\"fa fa-info-circle\"></i> Kontostatus",
+      "additional_attributes": "<i class=\"fa fa-list\"></i> Zusätzliche Attribute",
+      "base_dn": "<i class=\"fa fa-sitemap\"></i> Base DN",
+      "config": "<i class=\"fa fa-cog\"></i> Konfiguration",
+      "custom_attribute": "<i class=\"fa fa-edit\"></i> Benutzerdefiniertes Attribut",
+      "depth_limit": "<i class=\"fa fa-stop-circle\"></i> Tiefenlimit",
+      "direct_reports": "<i class=\"fa fa-users\"></i> Direkt unterstellte Benutzer",
+      "effective_members": "<i class=\"fa fa-users\"></i> Effektive Mitglieder",
+      "empty_status": "<i class=\"fa fa-circle-o\"></i> Leerstatus",
+      "group_return": "<i class=\"fa fa-users\"></i> Gruppenausgabe",
+      "inactive_days": "<i class=\"fa fa-hourglass-half\"></i> Inaktive Tage",
+      "manager_attributes": "<i class=\"fa fa-list\"></i> Manager-Attribute",
+      "member_count": "<i class=\"fa fa-calculator\"></i> Mitgliederanzahl",
+      "member_filter": "<i class=\"fa fa-filter\"></i> Mitgliederfilter",
+      "name": "<i class=\"fa fa-tag\"></i> Name",
+      "nested_groups": "<i class=\"fa fa-sitemap\"></i> Verschachtelte Gruppen",
+      "nesting_depth": "<i class=\"fa fa-level-down\"></i> Verschachtelungstiefe",
+      "object_type": "<i class=\"fa fa-sitemap\"></i> Objekttyp",
+      "password_expiration": "<i class=\"fa fa-clock-o\"></i> Passwortablauf",
+      "report_attributes": "<i class=\"fa fa-list\"></i> Report-Attribute",
+      "require_exactly_one": "<i class=\"fa fa-check-circle\"></i> Genau einen Treffer verlangen",
+      "return_first_only": "<i class=\"fa fa-filter\"></i> Nur ersten Treffer zurückgeben",
+      "return_manager": "<i class=\"fa fa-user\"></i> Manager zurückgeben",
+      "return_raw_data": "<i class=\"fa fa-bug\"></i> Rohdaten zurückgeben",
+      "search_field": "<i class=\"fa fa-search\"></i> Suchfeld",
+      "search_value_property": "<i class=\"fa fa-code\"></i> Nachrichtenpfad zum Suchwert",
+      "set_msg_ad_dn": "<i class=\"fa fa-share\"></i> msg.ad.dn setzen",
+      "stale_status": "<i class=\"fa fa-calendar-times-o\"></i> Inaktivitätsstatus",
+      "summary": "<i class=\"fa fa-dashboard\"></i> Zusammenfassung",
+      "warning_days": "<i class=\"fa fa-exclamation-triangle\"></i> Warntage",
+      "output_property": "<i class=\"fa fa-share-square-o\"></i> Ausgabepfad"
+    },
+    "options": {
+      "all": "alle",
+      "all_details": "alle Details",
+      "any_object": "Beliebiges Objekt",
+      "cn": "cn",
+      "computer": "Computer",
+      "computers_only": "nur Computer",
+      "contact": "Kontakt",
+      "custom_attribute": "Benutzerdefiniertes Attribut",
+      "custom_ldap_filter": "Benutzerdefinierter LDAP-Filter",
+      "direct_members": "direkte Mitglieder",
+      "displayname": "displayName",
+      "distinguishedname": "distinguishedName",
+      "dnshostname": "dNSHostName",
+      "group": "Gruppe",
+      "group_only": "nur Gruppe",
+      "groups_only": "nur Gruppen",
+      "mail": "mail",
+      "memberof": "memberOf",
+      "name": "name",
+      "organizational_unit": "Organisationseinheit",
+      "recursive_members": "rekursive Mitglieder",
+      "samaccountname": "sAMAccountName",
+      "user": "Benutzer",
+      "userprincipalname": "userPrincipalName",
+      "users_only": "nur Benutzer"
+    },
+    "output": {
+      "error": "Fehler"
+    },
+    "palette": {
+      "object_lookup": "Objektsuche"
+    },
+    "placeholders": {
+      "14": "14",
+      "25": "25",
+      "90": "90",
+      "ad_searchvalue": "ad.searchValue",
+      "dc_example_dc_com_optional_auto_detected_if_empty": "DC=example,DC=com (optional, auto-detected if empty)",
+      "department_telephonenumber_manager": "department, telephoneNumber, manager",
+      "displayname_mail_samaccountname": "displayName, mail, sAMAccountName",
+      "displayname_mail_samaccountname_department": "displayName, mail, sAMAccountName, department",
+      "employeeid": "employeeID",
+      "name": "Name",
+      "payload": "payload",
+      "displayname_mail_department": "displayName, mail, department"
+    },
+    "status": {
+      "ACCOUNT_DISABLED": "Konto deaktiviert",
+      "ACCOUNT_LOCKED": "Konto gesperrt",
+      "AMBIGUOUS_GROUP_NAME": "mehrdeutige Gruppe",
+      "AMBIGUOUS_OBJECT_LOOKUP": "mehrdeutige Suche",
+      "AMBIGUOUS_USER_INPUT": "mehrdeutiger Benutzer",
+      "AUTHENTICATED_NOT_AUTHORIZED": "nicht autorisiert",
+      "AUTHENTICATION_FAILED": "Authentifizierung fehlgeschlagen",
+      "BASE_DN_MISSING": "Base-DN-Fehler",
+      "CONFIGURATION_ERROR": "Konfigurationsfehler",
+      "GROUP_NOT_FOUND": "Gruppe nicht gefunden",
+      "INVALID_CREDENTIALS": "ungültige Anmeldedaten",
+      "LDAP_CONNECTION_REFUSED": "Verbindung abgelehnt",
+      "LDAP_CONNECTION_TIMEOUT": "Zeitüberschreitung",
+      "LDAP_DNS_ERROR": "DNS-Fehler",
+      "LDAP_ERROR": "Fehler",
+      "LDAP_REFERRAL_ERROR": "Referral-Fehler",
+      "LDAP_TLS_CERTIFICATE_ERROR": "TLS-Zertifikatsfehler",
+      "MISSING_CREDENTIALS": "Anmeldedaten fehlen",
+      "MISSING_INPUT": "Eingabe fehlt",
+      "MISSING_QUERY": "Abfrage fehlt",
+      "MISSING_SEARCH_VALUE": "Suchwert fehlt",
+      "OBJECT_NOT_FOUND": "Objekt nicht gefunden",
+      "PASSWORD_EXPIRED": "Passwort abgelaufen",
+      "PASSWORD_MUST_CHANGE": "Passwort muss geändert werden",
+      "USER_NOT_FOUND": "Benutzer nicht gefunden",
+      "ambiguousLookup": "mehrdeutige Suche",
+      "authenticatedAuthorized": "authentifiziert und autorisiert",
+      "authenticatedNotAuthorized": "authentifiziert, nicht autorisiert",
+      "authenticating": "authentifiziere",
+      "baseDnDetected": "Base DN: \"{{baseDN}}\"",
+      "changed": "geändert",
+      "checking": "prüfe",
+      "checkingAuthorization": "prüfe Autorisierung",
+      "checkingMembership": "prüfe Mitgliedschaft",
+      "configurationError": "Konfigurationsfehler",
+      "connecting": "verbinde",
+      "detectingBaseDN": "ermittle Base DN",
+      "dryRun": "Testlauf",
+      "member": "Mitglied",
+      "noChange": "keine Änderung",
+      "noObjectFound": "kein Objekt gefunden",
+      "notMember": "kein Mitglied",
+      "objectsFound": "Objekte gefunden: {{count}}",
+      "querySuccessful": "Abfrage erfolgreich",
+      "querying": "frage ab",
+      "queryingObjects": "frage Objekte ab",
+      "resolving": "löse auf",
+      "resolvingUser": "löse Benutzer auf",
+      "writing": "schreibe",
+      "ACCOUNT_RESTRICTION": "Kontoeinschränkung",
+      "USER_ACCOUNT_CONTROL_UNAVAILABLE": "Attribut nicht lesbar",
+      "LOCKOUT_TIME_UNAVAILABLE": "Attribut nicht lesbar",
+      "INSUFFICIENT_ACCESS_RIGHTS": "Berechtigung fehlt"
+    },
+    "texts": {
+      "calculate_child_group_nesting_depth": "Verschachtelungstiefe berechnen",
+      "evaluate_inactive_users_and_computers_by_lastlogontimestamp": "Inaktivitätsstatus ausgeben",
+      "resolve_the_user_s_directreports_dns_to_user_objects": "Direkt unterstellte Benutzer auflösen",
+      "resolve_the_user_s_manager_dn_to_a_user_object": "Manager auflösen",
+      "return_a_compact_dashboard_friendly_object_summary": "Zusammenfassung ausgeben",
+      "return_an_error_if_no_object_or_more_than_one_object_is_found": "Genau einen Treffer verlangen",
+      "return_calculated_ad_account_status_for_users": "Kontostatus ausgeben",
+      "return_calculated_password_expiration_details_for_users": "Passwortablauf ausgeben",
+      "return_direct_nested_and_effective_member_counts": "Mitgliederzahlen ausgeben",
+      "return_effective_recursive_members": "Rekursive Mitglieder ausgeben",
+      "return_nested_child_groups": "Verschachtelte Gruppen ausgeben",
+      "return_only_the_first_matching_object": "Nur ersten Treffer zurückgeben",
+      "return_whether_the_group_has_no_direct_members": "Leerstatus ausgeben",
+      "set_msg_ad_dn_when_exactly_one_object_with_a_dn_is_found": "<code>msg.ad.dn</code> setzen",
+      "include_the_internal_ldap_result_in_msg_payload_raw": "LDAP-Rohdaten ausgeben",
+      "use_custom_input_paths": "Eigene Eingabepfade verwenden",
+      "input_paths": "Eingabe:",
+      "output_path": "Ergebnis in:",
+      "password_includes_account": "Passwortablauf enthält den Kontostatus.",
+      "group_analysis_included": "Enthalten: verschachtelte Gruppen, Mitgliederzahlen, Leerstatus und Tiefe.",
+      "effective_members_included": "Rekursive Mitglieder sind in dieser Gruppenausgabe enthalten."
+    },
+    "tips": {
+      "additional_attributes_can_also_be_passed_as_msg_ad_f702f045": "Zusätzliche Attribute können auch über <code>msg.ad.additionalAttributes</code> als Array oder kommagetrennte Zeichenkette übergeben werden."
+    }
+  }
+}

@@ -1,0 +1,260 @@
+{
+  "hansoloAd": {
+    "errors": {
+      "ACCOUNT_DISABLED": {
+        "hint": "Aktivieren Sie das Konto, bevor eine Anmeldung möglich ist.",
+        "message": "Das Konto ist deaktiviert."
+      },
+      "ACCOUNT_EXPIRED": {
+        "hint": "Prüfen Sie die Kontoablauf-Einstellungen in Active Directory.",
+        "message": "Das Konto ist abgelaufen."
+      },
+      "ACCOUNT_LOCKED": {
+        "hint": "Entsperren Sie das Konto, bevor eine Anmeldung möglich ist.",
+        "message": "Das Konto ist gesperrt."
+      },
+      "AMBIGUOUS_GROUP_NAME": {
+        "hint": "Verwenden Sie einen distinguishedName oder einen eindeutigeren Gruppensuchwert.",
+        "message": "Der Gruppenname ist mehrdeutig."
+      },
+      "AMBIGUOUS_OBJECT_LOOKUP": {
+        "hint": "Verwenden Sie einen eindeutigeren Suchwert oder distinguishedName.",
+        "message": "Objektsuche ist mehrdeutig."
+      },
+      "AMBIGUOUS_USER_INPUT": {
+        "hint": "Verwenden Sie userPrincipalName oder distinguishedName.",
+        "message": "Die Benutzereingabe ist mehrdeutig."
+      },
+      "AUTHENTICATED_NOT_AUTHORIZED": {
+        "hint": "Der Benutzer wurde erfolgreich authentifiziert, ist aber kein Mitglied der erforderlichen Gruppe.",
+        "message": "Authentifiziert, aber nicht autorisiert."
+      },
+      "AUTHENTICATION_FAILED": {
+        "hint": "Prüfen Sie Benutzername und Passwort.",
+        "message": "Authentifizierung fehlgeschlagen."
+      },
+      "BASE_DN_MISSING": {
+        "hint": "Konfigurieren Sie die Base DN manuell oder prüfen Sie Zugriff auf RootDSE/defaultNamingContext.",
+        "message": "Die Base DN konnte nicht ermittelt werden."
+      },
+      "CONFIGURATION_ERROR": {
+        "hint": "Wählen Sie einen gültigen AD-Config-Node und prüfen Sie die Konfiguration.",
+        "message": "Die Active-Directory-Konfiguration ist ungültig."
+      },
+      "GROUP_NOT_FOUND": {
+        "hint": "Prüfen Sie Gruppenname, sAMAccountName, cn oder distinguishedName.",
+        "message": "Gruppe nicht gefunden."
+      },
+      "INVALID_CREDENTIALS": {
+        "hint": "Prüfen Sie Benutzername und Passwort.",
+        "message": "Ungültiger Benutzername oder ungültiges Passwort."
+      },
+      "LDAP_CONNECTION_REFUSED": {
+        "hint": "Prüfen Sie Host, Port, Firewall und ob LDAP oder LDAPS lauscht.",
+        "message": "Die LDAP-Verbindung wurde abgelehnt."
+      },
+      "LDAP_CONNECTION_TIMEOUT": {
+        "hint": "Prüfen Sie Netzwerkverbindung und Firewall-Regeln.",
+        "message": "Zeitüberschreitung bei der LDAP-Verbindung."
+      },
+      "LDAP_DNS_ERROR": {
+        "hint": "Prüfen Sie die DNS-Auflösung auf dem Node-RED-Server.",
+        "message": "Der LDAP-Servername konnte nicht aufgelöst werden."
+      },
+      "LDAP_ERROR": {
+        "hint": "Prüfen Sie die technischen Details oder aktivieren Sie msg.ad.includeErrorDetails für Rohfehlerdaten.",
+        "message": "LDAP-Operation fehlgeschlagen."
+      },
+      "LDAP_REFERRAL_ERROR": {
+        "hint": "Verwenden Sie eine domänenspezifische Base DN oder verbinden Sie mit dem passenden Domain Controller.",
+        "message": "LDAP-Referral konnte nicht verfolgt werden."
+      },
+      "LDAP_TLS_CERTIFICATE_ERROR": {
+        "hint": "Prüfen Sie CA-Zertifikat, CA-Zertifikatspfad, TLS-Name und das Zertifikat des Domain Controllers.",
+        "message": "Die TLS-Zertifikatsprüfung ist fehlgeschlagen."
+      },
+      "LOGON_TIME_RESTRICTION": {
+        "hint": "Prüfen Sie die AD-Anmeldezeiten des Benutzers.",
+        "message": "Der Benutzer darf sich zu dieser Zeit nicht anmelden."
+      },
+      "LOGON_WORKSTATION_RESTRICTION": {
+        "hint": "Prüfen Sie die AD-Anmeldearbeitsstationen des Benutzers.",
+        "message": "Der Benutzer darf sich von diesem Computer nicht anmelden."
+      },
+      "MISSING_CREDENTIALS": {
+        "hint": "Übergeben Sie Benutzername und Passwort in msg.ad.username und msg.ad.password oder in den aktivierten eigenen Eingabepfaden.",
+        "message": "Benutzername und Passwort sind erforderlich."
+      },
+      "MISSING_INPUT": {
+        "hint": "Prüfen Sie die Eingabewerte unter den im Dialog angezeigten Nachrichtenpfaden.",
+        "message": "Erforderliche Eingabe fehlt."
+      },
+      "MISSING_QUERY": {
+        "hint": "Übergeben Sie den LDAP-Filter in msg.ad.query oder im aktivierten eigenen Eingabepfad.",
+        "message": "LDAP-Abfrage ist erforderlich."
+      },
+      "MISSING_SEARCH_VALUE": {
+        "hint": "Übergeben Sie den Suchwert in msg.ad.searchValue oder im aktivierten eigenen Eingabepfad.",
+        "message": "Suchwert ist erforderlich."
+      },
+      "OBJECT_NOT_FOUND": {
+        "hint": "Prüfen Sie Objekttyp, Suchfeld, Suchwert und Base DN.",
+        "message": "Objekt nicht gefunden."
+      },
+      "PASSWORD_EXPIRED": {
+        "hint": "Der Benutzer muss das Passwort vor der Anmeldung ändern.",
+        "message": "Das Passwort ist abgelaufen."
+      },
+      "PASSWORD_MUST_CHANGE": {
+        "hint": "Der Benutzer muss ein neues Passwort setzen, bevor eine Anmeldung möglich ist.",
+        "message": "Das Passwort muss vor der Anmeldung geändert werden."
+      },
+      "USER_NOT_FOUND": {
+        "hint": "Prüfen Sie Benutzername, UPN oder distinguishedName.",
+        "message": "Benutzer nicht gefunden."
+      },
+      "ACCOUNT_RESTRICTION": {
+        "message": "Kontoeinschränkungen verhindern diese Anmeldung.",
+        "hint": "Prüfen Sie Kontoeinschränkungen, Authentifizierungsrichtlinien, Tiering-Einschränkungen, Protected Users, NTLM-Einschränkungen und Netzwerk-Anmeldebeschränkungen."
+      },
+      "USER_ACCOUNT_CONTROL_UNAVAILABLE": {
+        "message": "Das erforderliche Active-Directory-Attribut userAccountControl konnte nicht gelesen werden.",
+        "hint": "Prüfen Sie, ob das in der AD-Konfiguration verwendete Konto Leserechte auf userAccountControl des Zielbenutzers besitzt."
+      },
+      "LOCKOUT_TIME_UNAVAILABLE": {
+        "message": "Das erforderliche Active-Directory-Attribut lockoutTime konnte nicht gelesen werden.",
+        "hint": "Prüfen Sie, ob das in der AD-Konfiguration verwendete Konto Leserechte auf lockoutTime des Zielbenutzers besitzt."
+      },
+      "INSUFFICIENT_ACCESS_RIGHTS": {
+        "message": "Das konfigurierte Active-Directory-Konto besitzt nicht die erforderlichen Berechtigungen für diese Operation.",
+        "hint": "Verwenden Sie eine AD-Konfiguration, deren Bind-Konto die benötigten Lese- bzw. Schreibrechte auf das Zielobjekt und das betroffene Attribut besitzt."
+      }
+    },
+    "headings": {
+      "actions": "Aktionen",
+      "active_directory": "Active Directory",
+      "attribute_change": "Attributänderung",
+      "multiple_attribute_input": "Mehrfachattribut-Eingabe",
+      "node_configuration": "Node-Konfiguration",
+      "output": "Ausgabe",
+      "safety": "Sicherheit",
+      "single_attribute_input": "Einzelattribut-Eingabe",
+      "supported_value_types": "Unterstützte Werttypen",
+      "target_user": "Zielbenutzer",
+      "advanced_settings": "Erweiterte Einstellungen"
+    },
+    "labelRuntime": {
+      "clear_attribute_prefix": "Leere ",
+      "set_attribute_prefix": "Setze "
+    },
+    "labels": {
+      "action": "<i class=\"fa fa-bolt\"></i> Aktion",
+      "attribute": "<i class=\"fa fa-pencil\"></i> Attribut",
+      "base_dn": "<i class=\"fa fa-sitemap\"></i> Base DN",
+      "config": "<i class=\"fa fa-cog\"></i> Konfiguration",
+      "dry_run": "<i class=\"fa fa-shield\"></i> Testlauf",
+      "name": "<i class=\"fa fa-tag\"></i> Name",
+      "user_property": "<i class=\"fa fa-user\"></i> Nachrichtenpfad zum Benutzer",
+      "user_search_field": "<i class=\"fa fa-search\"></i> Benutzer-Suchfeld",
+      "value": "<i class=\"fa fa-keyboard-o\"></i> Fester Ersatzwert (optional)",
+      "value_property": "<i class=\"fa fa-code\"></i> Nachrichtenpfad zum Attributwert",
+      "value_type": "<i class=\"fa fa-code\"></i> Werttyp",
+      "output_property": "<i class=\"fa fa-share-square-o\"></i> Ausgabepfad"
+    },
+    "options": {
+      "auto": "Automatisch",
+      "boolean": "Boolean",
+      "clear_attribute": "Attribut leeren",
+      "date_generalizedtime": "Datum / generalizedTime",
+      "distinguishedname": "distinguishedName",
+      "distinguishedname_2": "DistinguishedName",
+      "multi_value_string": "Mehrwertiger Text",
+      "number": "Zahl",
+      "raw_string": "Rohtext",
+      "samaccountname": "sAMAccountName",
+      "set_value": "Wert setzen",
+      "string": "Text",
+      "userprincipalname": "userPrincipalName",
+      "multi_dn": "Mehrere Distinguished Names"
+    },
+    "output": {
+      "error": "Fehler",
+      "success": "Erfolg"
+    },
+    "palette": {
+      "set_user_attribute": "Attribut setzen"
+    },
+    "placeholders": {
+      "ad_user": "ad.user",
+      "ad_value": "ad.value",
+      "dc_example_dc_com_optional_auto_detected_if_empty": "DC=example,DC=com (optional, auto-detected if empty)",
+      "name": "Name",
+      "static_value_msg_ad_value_overrides_this": "Optional, falls der Nachrichtenwert fehlt",
+      "telephonenumber": "telephoneNumber",
+      "payload": "payload"
+    },
+    "status": {
+      "ACCOUNT_DISABLED": "Konto deaktiviert",
+      "ACCOUNT_LOCKED": "Konto gesperrt",
+      "AMBIGUOUS_GROUP_NAME": "mehrdeutige Gruppe",
+      "AMBIGUOUS_OBJECT_LOOKUP": "mehrdeutige Suche",
+      "AMBIGUOUS_USER_INPUT": "mehrdeutiger Benutzer",
+      "AUTHENTICATED_NOT_AUTHORIZED": "nicht autorisiert",
+      "AUTHENTICATION_FAILED": "Authentifizierung fehlgeschlagen",
+      "BASE_DN_MISSING": "Base-DN-Fehler",
+      "CONFIGURATION_ERROR": "Konfigurationsfehler",
+      "GROUP_NOT_FOUND": "Gruppe nicht gefunden",
+      "INVALID_CREDENTIALS": "ungültige Anmeldedaten",
+      "LDAP_CONNECTION_REFUSED": "Verbindung abgelehnt",
+      "LDAP_CONNECTION_TIMEOUT": "Zeitüberschreitung",
+      "LDAP_DNS_ERROR": "DNS-Fehler",
+      "LDAP_ERROR": "Fehler",
+      "LDAP_REFERRAL_ERROR": "Referral-Fehler",
+      "LDAP_TLS_CERTIFICATE_ERROR": "TLS-Zertifikatsfehler",
+      "MISSING_CREDENTIALS": "Anmeldedaten fehlen",
+      "MISSING_INPUT": "Eingabe fehlt",
+      "MISSING_QUERY": "Abfrage fehlt",
+      "MISSING_SEARCH_VALUE": "Suchwert fehlt",
+      "OBJECT_NOT_FOUND": "Objekt nicht gefunden",
+      "PASSWORD_EXPIRED": "Passwort abgelaufen",
+      "PASSWORD_MUST_CHANGE": "Passwort muss geändert werden",
+      "USER_NOT_FOUND": "Benutzer nicht gefunden",
+      "ambiguousLookup": "mehrdeutige Suche",
+      "authenticatedAuthorized": "authentifiziert und autorisiert",
+      "authenticatedNotAuthorized": "authentifiziert, nicht autorisiert",
+      "authenticating": "authentifiziere",
+      "baseDnDetected": "Base DN: \"{{baseDN}}\"",
+      "changed": "geändert",
+      "checking": "prüfe",
+      "checkingAuthorization": "prüfe Autorisierung",
+      "checkingMembership": "prüfe Mitgliedschaft",
+      "configurationError": "Konfigurationsfehler",
+      "connecting": "verbinde",
+      "detectingBaseDN": "ermittle Base DN",
+      "dryRun": "Testlauf",
+      "member": "Mitglied",
+      "noChange": "keine Änderung",
+      "noObjectFound": "kein Objekt gefunden",
+      "notMember": "kein Mitglied",
+      "objectsFound": "Objekte gefunden: {{count}}",
+      "querySuccessful": "Abfrage erfolgreich",
+      "querying": "frage ab",
+      "queryingObjects": "frage Objekte ab",
+      "resolving": "löse auf",
+      "resolvingUser": "löse Benutzer auf",
+      "writing": "schreibe",
+      "ACCOUNT_RESTRICTION": "Kontoeinschränkung",
+      "USER_ACCOUNT_CONTROL_UNAVAILABLE": "Attribut nicht lesbar",
+      "LOCKOUT_TIME_UNAVAILABLE": "Attribut nicht lesbar",
+      "INSUFFICIENT_ACCESS_RIGHTS": "Berechtigung fehlt"
+    },
+    "texts": {
+      "resolve_and_report_changes_but_do_not_modify_active_directory": "Testlauf: keine Änderungen schreiben",
+      "use_custom_input_paths": "Eigene Eingabepfade verwenden",
+      "input_paths": "Eingabe:",
+      "output_path": "Ergebnis in:",
+      "dry_run_override": "<code>msg.ad.dryRun</code> kann den Testlauf übersteuern und Schreibzugriffe aktivieren."
+    },
+    "tips": {}
+  }
+}

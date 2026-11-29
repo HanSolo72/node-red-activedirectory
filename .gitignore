@@ -1,0 +1,6 @@
+node_modules/
+/*.tgz
+/.local-history-backup/
+coverage/
+/.local-test/
+*.log

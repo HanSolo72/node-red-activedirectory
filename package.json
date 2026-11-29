@@ -1,0 +1,72 @@
+{
+  "name": "@hansolo72/node-red-activedirectory",
+  "version": "0.9.1",
+  "description": "Node-RED nodes for Microsoft Active Directory, including authentication, object lookup, membership checks, raw LDAP queries and safe write actions.",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test",
+    "validate": "npm test && npm pack --dry-run --json | node tools/check-pack.js",
+    "test:unit": "node --test",
+    "prepublishOnly": "npm test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HanSolo72/node-red-activedirectory.git"
+  },
+  "keywords": [
+    "node-red",
+    "node-red-node",
+    "active-directory",
+    "activedirectory",
+    "ad",
+    "ldap",
+    "ldaps",
+    "tls",
+    "authentication",
+    "microsoft"
+  ],
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/HanSolo72/node-red-activedirectory/issues"
+  },
+  "homepage": "https://github.com/HanSolo72/node-red-activedirectory#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "index.js",
+    "nodes",
+    "resources",
+    "examples",
+    "docs/images",
+    "README.md",
+    "ROADMAP.md",
+    "LICENSE",
+    "NOTICE.md",
+    "CHANGELOG.md",
+    "test"
+  ],
+  "node-red": {
+    "version": ">=4.0.0",
+    "nodes": {
+      "ms-ad-config": "./nodes/config.js",
+      "ms-ad-object-lookup": "./nodes/ms-ad-object-lookup.js",
+      "ms-ad-authenticate-user": "./nodes/ms-ad-authenticate-user.js",
+      "ms-ad-is-user-member-of": "./nodes/ms-ad-is-user-member-of.js",
+      "ms-ad-ldap-query": "./nodes/ms-ad-ldap-query.js",
+      "ms-ad-user-account-action": "./nodes/ms-ad-user-account-action.js",
+      "ms-ad-group-membership-action": "./nodes/ms-ad-group-membership-action.js",
+      "ms-ad-set-user-attribute": "./nodes/ms-ad-set-user-attribute.js"
+    }
+  },
+  "engines": {
+    "node": ">=22.9.0"
+  },
+  "dependencies": {
+    "ldapts": "^8.1.8"
+  },
+  "devDependencies": {
+    "node-red": "^5.0.0",
+    "node-red-node-test-helper": "^0.3.0"
+  }
+}

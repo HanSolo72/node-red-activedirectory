@@ -1,0 +1,22 @@
+<script type="text/x-red" data-help-name="ms-ad-user-account-action">
+<p>Deaktiviert, aktiviert oder entsperrt genau einen eindeutig aufgelösten Active-Directory-Benutzer.</p>
+<h3>Eingabe</h3><dl class="message-properties"><dt>ad.user <span class="property-type">string</span></dt><dd>Standard-Property für den Benutzer; abweichende Nachrichtenpfade werden in den erweiterten Einstellungen aktiviert.</dd><dt class="optional">ad.userSearchField <span class="property-type">string</span></dt><dd>Überschreibt das konfigurierte Benutzer-Suchfeld.</dd><dt class="optional">ad.action <span class="property-type">string</span></dt><dd><code>disable</code>, <code>enable</code> oder <code>unlock</code>.</dd><dt class="optional">ad.dryRun <span class="property-type">boolean</span></dt><dd>Überschreibt den Testlauf.</dd><dt class="optional">ad.baseDN <span class="property-type">string</span></dt><dd>Überschreibt die konfigurierte Base DN.</dd><dt class="optional">ad.includeErrorDetails <span class="property-type">boolean</span></dt><dd>Mit <code>msg.ad.includeErrorDetails = true</code> technische Fehlerdetails einschließen; standardmäßig aus. Details können interne Verzeichnisinformationen enthalten.</dd>
+</dl>
+<h3>Ausgabe</h3>
+<p>Bei Fehlern wird zusätzlich <code>msg.error</code> gesetzt. Das Ergebnis enthält außerdem <code>error</code> am konfigurierten Ausgabepfad (standardmäßig <code>msg.payload.error</code>). <code>msg.error</code> bleibt ein fester Pfad, auch bei geändertem Ausgabepfad.</p><p>Jedes Ergebnis enthält <code>success</code> und <code>operation</code>. Schreiboperationen enthalten zusätzlich <code>dryRun</code>, <code>changed</code> und <code>alreadyInDesiredState</code>. Die Operationen heißen <code>disableUser</code>, <code>enableUser</code> oder <code>unlockUser</code>.</p>
+<h3>Sicherheit</h3><p>Das Ziel muss eindeutig auf genau einen Benutzer aufgelöst werden. Der Testlauf ist standardmäßig aktiviert.</p>
+<h3>Gemeinsame Konfiguration</h3>
+<p>Priorität der Base DN: <code>msg.ad.baseDN</code>, Base DN der Node, Base DN aus Config, danach automatische RootDSE-Erkennung.</p>
+<p>Testlauf ist standardmäßig aktiviert. Änderungen werden ermittelt und gemeldet, ohne Active Directory zu ändern. <code>msg.ad.dryRun</code> überschreibt diese Einstellung für diese Nachricht.</p>
+<h3>Konfiguration und Nachrichtenwerte</h3>
+<p>Den Benutzer über <code>msg.ad.user</code> übergeben: als sAMAccountName, userPrincipalName oder distinguishedName. Der Benutzer muss eindeutig aufgelöst werden. <code>msg.ad.userSearchField</code> überschreibt das Suchfeld.</p>
+<p>Der Node liest zuerst den aktuellen Wert und gibt alte/neue Werte zurück. Wenn der Benutzer bereits im Zielzustand ist, wird keine Schreiboperation ausgeführt.</p>
+<h3>Ein- und Ausgabepfade</h3>
+<p>Standardeingaben: <code>msg.ad.user</code>. Unter <b>Erweiterte Einstellungen → Eigene Eingabepfade verwenden</b> können abweichende Pfade aktiviert werden. Ohne diese Option werden gespeicherte eigene Eingabepfade ignoriert. Leere Felder verwenden jeweils den Standard.</p>
+<p>Ein Pfad ist relativ zu <code>msg</code>, z. B. <code>payload.username</code>; er enthält keine Benutzernamen, Passwörter oder anderen Eingabewerte. Ein vorangestelltes <code>msg.</code> ist optional. Fehlerhafte aktive Pfade werden im Editor markiert.</p>
+<p>Der <b>Ausgabepfad</b> ist davon unabhängig und bleibt auch bei ausgeschalteten eigenen Eingabepfaden wirksam. Leer bedeutet <code>msg.payload</code>. Mit <code>ad.result</code> bleibt die bisherige Payload erhalten. Die kompakte Pfadanzeige im Dialog zeigt die tatsächlich ausgewählten Pfade.</p>
+<h3>Gruppierte Einstellungen</h3>
+<p>Die Groupboxen fassen zusammengehörige Einstellungen zusammen. Abhängige Felder werden nach der aktuellen Editor-Konfiguration ein- und ausgeblendet. Ihre Werte bleiben gespeichert. Nachrichten-Overrides wirken weiterhin zur Laufzeit; zum Ändern eines inaktiven Ersatzwerts die zugehörige Option vorübergehend einschalten.</p>
+
+<p>TLS-Optionen stammen ausschließlich aus der AD-Konfiguration; ohne eigene TLS-Einstellungen gelten die Node.js-Standardeinstellungen. <code>msg.tlsOptions</code> wird ignoriert und vor der Weitergabe entfernt.</p>
+</script>

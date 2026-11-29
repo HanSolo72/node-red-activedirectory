@@ -1,0 +1,25 @@
+<script type="text/x-red" data-help-name="ms-ad-config">
+<p>Connection: select LDAPS (default) or LDAP. Enter a domain, DC hostname or IPv4 address without protocol or port. Leave Port empty for 636 (LDAPS) or 389 (LDAP), or enter 1–65535. Old URL configurations are not migrated; fill in the new fields. Custom TLS options do not select the connection protocol.</p>
+<p>Shared connection configuration for Microsoft Active Directory over LDAP or LDAPS.</p>
+<h3>Details</h3>
+<dl class="message-properties">
+  <dt>Protocol / Domain / DC / Port</dt><dd>Select LDAP or LDAPS, enter the host separately and optionally override the default port.</dd>
+  <dt>Username / Password <span class="property-type">credentials</span></dt><dd>Bind account used by lookup and write nodes. UPN, DOMAIN\user and distinguished names are passed unchanged. A short sAMAccountName is qualified with the detected DNS domain before binding, for example alice becomes alice@example.com. The domain comes from DC discovery, Base DN or RootDSE; use a qualified name if it cannot be determined. A rejected password never triggers alternate login names. Authentication of end users uses the credentials supplied to the Authenticate user node.</dd>
+  <dt>Base DN <span class="property-type">string</span></dt><dd>Directory search base. If empty, the package tries to detect <code>defaultNamingContext</code> through RootDSE.</dd>
+  <dt>TLS / CA certificate <span class="property-type">security</span></dt><dd>Controls certificate validation for LDAPS. Prefer a trusted CA certificate instead of disabling validation.</dd>
+</dl>
+<p>Domain / DC can contain the DNS domain, for example <code>example.com</code>. Automatic SRV discovery connects to DC hostnames and validates their certificate names. Transport failures can try other discovered DCs; normally leave TLS Name empty.</p>
+<p>On Windows, Node.js 22.15 and later can use the Windows certificate store with <code>--use-system-ca</code>. Start Node-RED with this Node.js option; from 22.19, <code>NODE_USE_SYSTEM_CA=1</code> is also available. The Node-RED process account determines the accessible user store, especially for Windows services. Older versions need a PEM CA path or <code>NODE_EXTRA_CA_CERTS</code>. Explicit CA fields replace the default CA list. Keep certificate validation enabled; no private keys are needed.</p>
+<h3>Connection test</h3>
+<p>The editor can test the configured server and bind account. A successful test also verifies that the directory can be queried.</p>
+<h3>TLS settings</h3>
+<p>Optional. If empty, the nodes try to detect the Base DN automatically from RootDSE.</p>
+<p>Enables custom TLS settings for LDAPS, such as certificate validation, TLS Name, inline CA certificate or CA certificate path. When disabled, LDAPS uses the Node.js TLS defaults, including its active trust store.</p>
+<p>Optional override for the hostname used during TLS/SNI and certificate hostname validation.
+    Use it only if Domain / DC uses an alias, short name or IP address.
+    In most environments this can be left empty.</p>
+<p>You can provide CA certificates in PEM format via <strong>CA Cert</strong>, <strong>CA Cert Path</strong>, or both. If both fields are filled in, Node.js uses the certificates from both sources together. The supplied certificates replace the default Node.js CA list for this connection. The file must be readable by the Node-RED process. Do not paste or reference a private key.</p>
+<h3>Grouped settings</h3><p>TLS fields appear when custom TLS options are enabled. Hidden fields retain their saved values. Connection testing and credentials remain accessible.</p>
+
+<p>Messages cannot override TLS settings. <code>msg.tlsOptions</code> is ignored; TLS is configured exclusively here.</p>
+</script>

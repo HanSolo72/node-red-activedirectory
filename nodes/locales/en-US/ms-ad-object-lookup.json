@@ -1,0 +1,327 @@
+{
+  "hansoloAd": {
+    "errors": {
+      "ACCOUNT_DISABLED": {
+        "hint": "Enable the account before authentication is possible.",
+        "message": "Account is disabled."
+      },
+      "ACCOUNT_EXPIRED": {
+        "hint": "Check account expiration settings in Active Directory.",
+        "message": "Account has expired."
+      },
+      "ACCOUNT_LOCKED": {
+        "hint": "Unlock the account before authentication is possible.",
+        "message": "Account is locked."
+      },
+      "AMBIGUOUS_GROUP_NAME": {
+        "hint": "Use a distinguishedName or a more specific group search value.",
+        "message": "Group name is ambiguous."
+      },
+      "AMBIGUOUS_OBJECT_LOOKUP": {
+        "hint": "Use a more specific search value or distinguishedName.",
+        "message": "Object lookup is ambiguous."
+      },
+      "AMBIGUOUS_USER_INPUT": {
+        "hint": "Use userPrincipalName or distinguishedName.",
+        "message": "User input is ambiguous."
+      },
+      "AUTHENTICATED_NOT_AUTHORIZED": {
+        "hint": "The user authenticated successfully but is not a member of the required group.",
+        "message": "Authenticated but not authorized."
+      },
+      "AUTHENTICATION_FAILED": {
+        "hint": "Check username and password.",
+        "message": "Authentication failed."
+      },
+      "BASE_DN_MISSING": {
+        "hint": "Configure Base DN manually or check RootDSE/defaultNamingContext access.",
+        "message": "Base DN could not be determined."
+      },
+      "CONFIGURATION_ERROR": {
+        "hint": "Select a valid AD Config node and check the configuration.",
+        "message": "Active Directory configuration is invalid."
+      },
+      "GROUP_NOT_FOUND": {
+        "hint": "Check group name, sAMAccountName, cn or distinguishedName.",
+        "message": "Group not found."
+      },
+      "INVALID_CREDENTIALS": {
+        "hint": "Check the entered username and password.",
+        "message": "Invalid username or password."
+      },
+      "LDAP_CONNECTION_REFUSED": {
+        "hint": "Check host, port, firewall and whether LDAP or LDAPS is listening.",
+        "message": "LDAP connection was refused."
+      },
+      "LDAP_CONNECTION_TIMEOUT": {
+        "hint": "Check network connectivity and firewall rules.",
+        "message": "LDAP connection timed out."
+      },
+      "LDAP_DNS_ERROR": {
+        "hint": "Check DNS resolution from the Node-RED server.",
+        "message": "LDAP server name could not be resolved."
+      },
+      "LDAP_ERROR": {
+        "hint": "Check the technical details or enable msg.ad.includeErrorDetails for raw error data.",
+        "message": "LDAP operation failed."
+      },
+      "LDAP_REFERRAL_ERROR": {
+        "hint": "Use a domain-specific Base DN or connect to the correct Domain Controller.",
+        "message": "LDAP referral could not be followed."
+      },
+      "LDAP_TLS_CERTIFICATE_ERROR": {
+        "hint": "Check CA certificate, CA certificate path, TLS Name and the Domain Controller certificate.",
+        "message": "TLS certificate validation failed."
+      },
+      "LOGON_TIME_RESTRICTION": {
+        "hint": "Check AD logon hours for the user.",
+        "message": "User is not permitted to log on at this time."
+      },
+      "LOGON_WORKSTATION_RESTRICTION": {
+        "hint": "Check AD logon workstation restrictions for the user.",
+        "message": "User is not permitted to log on from this workstation."
+      },
+      "MISSING_CREDENTIALS": {
+        "hint": "Pass the username and password in msg.ad.username and msg.ad.password, or in the enabled custom input paths.",
+        "message": "Username and password are required."
+      },
+      "MISSING_INPUT": {
+        "hint": "Check the input values at the message paths shown in the editor.",
+        "message": "Required input is missing."
+      },
+      "MISSING_QUERY": {
+        "hint": "Pass the LDAP filter in msg.ad.query, or in the enabled custom input path.",
+        "message": "LDAP query is required."
+      },
+      "MISSING_SEARCH_VALUE": {
+        "hint": "Pass the search value in msg.ad.searchValue, or in the enabled custom input path.",
+        "message": "Search value is required."
+      },
+      "OBJECT_NOT_FOUND": {
+        "hint": "Check object type, search field, search value and Base DN.",
+        "message": "Object not found."
+      },
+      "PASSWORD_EXPIRED": {
+        "hint": "The user must change the password before logging on.",
+        "message": "Password has expired."
+      },
+      "PASSWORD_MUST_CHANGE": {
+        "hint": "The user must set a new password before authentication is possible.",
+        "message": "Password must be changed before logon."
+      },
+      "USER_NOT_FOUND": {
+        "hint": "Check the username, UPN or distinguishedName.",
+        "message": "User not found."
+      },
+      "ACCOUNT_RESTRICTION": {
+        "message": "Account restrictions prevent this logon.",
+        "hint": "Check account restrictions, authentication policies, tiering restrictions, Protected Users, NTLM restrictions and network logon restrictions."
+      },
+      "USER_ACCOUNT_CONTROL_UNAVAILABLE": {
+        "message": "Required Active Directory attribute userAccountControl could not be read.",
+        "hint": "Check that the configured AD account has read access to userAccountControl for the target user."
+      },
+      "LOCKOUT_TIME_UNAVAILABLE": {
+        "message": "Required Active Directory attribute lockoutTime could not be read.",
+        "hint": "Check that the configured AD account has read access to lockoutTime for the target user."
+      },
+      "INSUFFICIENT_ACCESS_RIGHTS": {
+        "message": "The configured Active Directory account does not have sufficient permissions for this operation.",
+        "hint": "Use an AD Config whose bind account has the required read or write permissions for the target object and attribute."
+      }
+    },
+    "headings": {
+      "account_status": "Account status",
+      "active_directory": "Active Directory",
+      "computer_output": "Computer output",
+      "configuration_and_message_overrides": "Configuration and message overrides",
+      "evaluation": "Evaluation",
+      "group_analysis": "Group analysis",
+      "group_details": "Group details",
+      "group_output": "Group output",
+      "input": "Input",
+      "lookup": "Lookup",
+      "manager_and_direct_reports": "Manager and direct reports",
+      "no_match": "No match",
+      "node_configuration": "Node Configuration",
+      "object_lookup_as_resolve_dn_replacement": "Object lookup as Resolve-DN replacement",
+      "organization": "Organization",
+      "output": "Output",
+      "password_expiration": "Password expiration",
+      "raw_data": "Raw data",
+      "require_exactly_one": "Require exactly one",
+      "stale_status_and_summary": "Stale status and summary",
+      "user_status": "User status",
+      "advanced_settings": "Advanced settings"
+    },
+    "labelRuntime": {
+      "computer_lookup": "Computer lookup",
+      "contact_lookup": "Contact lookup",
+      "group_lookup": "Group lookup",
+      "ldap_filter_lookup": "LDAP filter lookup",
+      "ou_lookup": "OU lookup",
+      "user_lookup": "User lookup"
+    },
+    "labels": {
+      "account_status": "<i class=\"fa fa-info-circle\"></i> Account status",
+      "additional_attributes": "<i class=\"fa fa-list\"></i> Additional attributes",
+      "base_dn": "<i class=\"fa fa-sitemap\"></i> Base DN",
+      "config": "<i class=\"fa fa-cog\"></i> Config",
+      "custom_attribute": "<i class=\"fa fa-edit\"></i> Custom attribute",
+      "depth_limit": "<i class=\"fa fa-stop-circle\"></i> Depth limit",
+      "direct_reports": "<i class=\"fa fa-users\"></i> Direct reports",
+      "effective_members": "<i class=\"fa fa-users\"></i> Effective members",
+      "empty_status": "<i class=\"fa fa-circle-o\"></i> Empty status",
+      "group_return": "<i class=\"fa fa-users\"></i> Group return",
+      "inactive_days": "<i class=\"fa fa-hourglass-half\"></i> Inactive days",
+      "manager_attributes": "<i class=\"fa fa-list\"></i> Manager attributes",
+      "member_count": "<i class=\"fa fa-calculator\"></i> Member count",
+      "member_filter": "<i class=\"fa fa-filter\"></i> Member filter",
+      "name": "<i class=\"fa fa-tag\"></i> Name",
+      "nested_groups": "<i class=\"fa fa-sitemap\"></i> Nested groups",
+      "nesting_depth": "<i class=\"fa fa-level-down\"></i> Nesting depth",
+      "object_type": "<i class=\"fa fa-sitemap\"></i> Object type",
+      "password_expiration": "<i class=\"fa fa-clock-o\"></i> Password expiration",
+      "report_attributes": "<i class=\"fa fa-list\"></i> Report attributes",
+      "require_exactly_one": "<i class=\"fa fa-check-circle\"></i> Require exactly one",
+      "return_first_only": "<i class=\"fa fa-filter\"></i> Return first only",
+      "return_manager": "<i class=\"fa fa-user\"></i> Return manager",
+      "return_raw_data": "<i class=\"fa fa-bug\"></i> Return raw data",
+      "search_field": "<i class=\"fa fa-search\"></i> Search field",
+      "search_value_property": "<i class=\"fa fa-code\"></i> Message path to search value",
+      "set_msg_ad_dn": "<i class=\"fa fa-share\"></i> Set msg.ad.dn",
+      "stale_status": "<i class=\"fa fa-calendar-times-o\"></i> Stale status",
+      "summary": "<i class=\"fa fa-dashboard\"></i> Summary",
+      "warning_days": "<i class=\"fa fa-exclamation-triangle\"></i> Warning days",
+      "output_property": "<i class=\"fa fa-share-square-o\"></i> Output path"
+    },
+    "options": {
+      "all": "all",
+      "all_details": "all details",
+      "any_object": "Any object",
+      "cn": "cn",
+      "computer": "Computer",
+      "computers_only": "computers only",
+      "contact": "Contact",
+      "custom_attribute": "Custom attribute",
+      "custom_ldap_filter": "Custom LDAP filter",
+      "direct_members": "direct members",
+      "displayname": "displayName",
+      "distinguishedname": "distinguishedName",
+      "dnshostname": "dNSHostName",
+      "group": "Group",
+      "group_only": "group only",
+      "groups_only": "groups only",
+      "mail": "mail",
+      "memberof": "memberOf",
+      "name": "name",
+      "organizational_unit": "Organizational Unit",
+      "recursive_members": "recursive members",
+      "samaccountname": "sAMAccountName",
+      "user": "User",
+      "userprincipalname": "userPrincipalName",
+      "users_only": "users only"
+    },
+    "output": {
+      "error": "error"
+    },
+    "palette": {
+      "object_lookup": "Object lookup"
+    },
+    "placeholders": {
+      "14": "14",
+      "25": "25",
+      "90": "90",
+      "ad_searchvalue": "ad.searchValue",
+      "dc_example_dc_com_optional_auto_detected_if_empty": "DC=example,DC=com (optional, auto-detected if empty)",
+      "department_telephonenumber_manager": "department, telephoneNumber, manager",
+      "displayname_mail_samaccountname": "displayName, mail, sAMAccountName",
+      "displayname_mail_samaccountname_department": "displayName, mail, sAMAccountName, department",
+      "employeeid": "employeeID",
+      "name": "Name",
+      "payload": "payload",
+      "displayname_mail_department": "displayName, mail, department"
+    },
+    "status": {
+      "ACCOUNT_DISABLED": "account disabled",
+      "ACCOUNT_LOCKED": "account locked",
+      "AMBIGUOUS_GROUP_NAME": "ambiguous group",
+      "AMBIGUOUS_OBJECT_LOOKUP": "ambiguous lookup",
+      "AMBIGUOUS_USER_INPUT": "ambiguous user",
+      "AUTHENTICATED_NOT_AUTHORIZED": "not authorized",
+      "AUTHENTICATION_FAILED": "authentication failed",
+      "BASE_DN_MISSING": "baseDN error",
+      "CONFIGURATION_ERROR": "configuration error",
+      "GROUP_NOT_FOUND": "group not found",
+      "INVALID_CREDENTIALS": "invalid credentials",
+      "LDAP_CONNECTION_REFUSED": "connection refused",
+      "LDAP_CONNECTION_TIMEOUT": "connection timeout",
+      "LDAP_DNS_ERROR": "DNS error",
+      "LDAP_ERROR": "error",
+      "LDAP_REFERRAL_ERROR": "referral error",
+      "LDAP_TLS_CERTIFICATE_ERROR": "TLS certificate error",
+      "MISSING_CREDENTIALS": "missing credentials",
+      "MISSING_INPUT": "missing input",
+      "MISSING_QUERY": "missing query",
+      "MISSING_SEARCH_VALUE": "missing search value",
+      "OBJECT_NOT_FOUND": "object not found",
+      "PASSWORD_EXPIRED": "password expired",
+      "PASSWORD_MUST_CHANGE": "password must change",
+      "USER_NOT_FOUND": "user not found",
+      "ambiguousLookup": "ambiguous lookup",
+      "authenticatedAuthorized": "authenticated and authorized",
+      "authenticatedNotAuthorized": "authenticated, not authorized",
+      "authenticating": "authenticating",
+      "baseDnDetected": "baseDN: \"{{baseDN}}\"",
+      "changed": "changed",
+      "checking": "checking",
+      "checkingAuthorization": "checking authorization",
+      "checkingMembership": "checking membership",
+      "configurationError": "configuration error",
+      "connecting": "connecting",
+      "detectingBaseDN": "detecting baseDN",
+      "dryRun": "dry run",
+      "member": "member",
+      "noChange": "no change",
+      "noObjectFound": "no object found",
+      "notMember": "not member",
+      "objectsFound": "objects found: {{count}}",
+      "querySuccessful": "query successful",
+      "querying": "querying",
+      "queryingObjects": "querying objects",
+      "resolving": "resolving",
+      "resolvingUser": "resolving user",
+      "writing": "writing",
+      "ACCOUNT_RESTRICTION": "account restriction",
+      "USER_ACCOUNT_CONTROL_UNAVAILABLE": "attribute unavailable",
+      "LOCKOUT_TIME_UNAVAILABLE": "attribute unavailable",
+      "INSUFFICIENT_ACCESS_RIGHTS": "insufficient permissions"
+    },
+    "texts": {
+      "calculate_child_group_nesting_depth": "Calculate nesting depth",
+      "evaluate_inactive_users_and_computers_by_lastlogontimestamp": "Return inactivity status",
+      "resolve_the_user_s_directreports_dns_to_user_objects": "Resolve direct reports",
+      "resolve_the_user_s_manager_dn_to_a_user_object": "Resolve manager",
+      "return_a_compact_dashboard_friendly_object_summary": "Return summary",
+      "return_an_error_if_no_object_or_more_than_one_object_is_found": "Require exactly one match",
+      "return_calculated_ad_account_status_for_users": "Return account status",
+      "return_calculated_password_expiration_details_for_users": "Return password expiration",
+      "return_direct_nested_and_effective_member_counts": "Return member counts",
+      "return_effective_recursive_members": "Return recursive members",
+      "return_nested_child_groups": "Return nested groups",
+      "return_only_the_first_matching_object": "Return first match only",
+      "return_whether_the_group_has_no_direct_members": "Return empty status",
+      "set_msg_ad_dn_when_exactly_one_object_with_a_dn_is_found": "Set <code>msg.ad.dn</code>",
+      "include_the_internal_ldap_result_in_msg_payload_raw": "Return raw LDAP data",
+      "use_custom_input_paths": "Use custom input paths",
+      "input_paths": "Input:",
+      "output_path": "Result in:",
+      "password_includes_account": "Password expiration includes account status.",
+      "group_analysis_included": "Included: nested groups, member counts, empty status and nesting depth.",
+      "effective_members_included": "Recursive members are included in this group view."
+    },
+    "tips": {
+      "additional_attributes_can_also_be_passed_as_msg_ad_f702f045": "Additional attributes can also be passed as <code>msg.ad.additionalAttributes</code> as an array or comma-separated string."
+    }
+  }
+}

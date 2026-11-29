@@ -1,0 +1,102 @@
+name: Publish to npm
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: github.repository == 'HanSolo72/node-red-activedirectory' && !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.22.2'
+          package-manager-cache: false
+      - name: Validate tag, version, source and npm availability
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          git merge-base --is-ancestor HEAD origin/main
+          node tools/release.cjs preflight
+
+  tests:
+    needs: validate
+    uses: ./.github/workflows/ci.yml
+
+  package:
+    needs: tests
+    runs-on: ubuntu-latest
+    outputs:
+      sha256: ${{ steps.pack.outputs.sha256 }}
+      filename: ${{ steps.pack.outputs.filename }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.22.2'
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm test
+      - name: Build and inspect the actual archive
+        id: pack
+        run: |
+          npm pack --json > pack-preview.json
+          node tools/check-pack.js pack-preview.json
+          node tools/release.cjs archive pack-preview.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: npm-release
+          path: |
+            ${{ steps.pack.outputs.filename }}
+            pack-preview.json
+          if-no-files-found: error
+          retention-days: 30
+
+  publish:
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.22.2'
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+      - name: Use an OIDC-capable npm CLI
+        run: npm install --global npm@11.19.1 --ignore-scripts
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: npm-release
+      - name: Recheck the downloaded archive and unused version
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          EXPECTED_SHA256: ${{ needs.package.outputs.sha256 }}
+        run: |
+          node tools/release.cjs archive pack-preview.json
+          node tools/release.cjs preflight
+      - name: Publish exactly the verified TGZ using OIDC
+        env:
+          RELEASE_ARCHIVE: ${{ needs.package.outputs.filename }}
+        run: npm publish "./$RELEASE_ARCHIVE" --access public --tag latest --ignore-scripts --registry=https://registry.npmjs.org/
+      - name: Verify public availability and archive integrity
+        run: node tools/release.cjs published pack-preview.json

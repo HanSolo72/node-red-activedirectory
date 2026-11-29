@@ -1,0 +1,34 @@
+<script type="text/x-red" data-help-name="ms-ad-is-user-member-of">
+<p>Prüft direkte und verschachtelte Gruppenmitgliedschaften einschließlich der Primärgruppe des Benutzers und ihrer übergeordneten Gruppen. Der Mitgliedschaftspfad berücksichtigt die Primärgruppe. Auch ein als DN angegebener Gruppenname wird auf Existenz geprüft; eine unbekannte Gruppe liefert GROUP_NOT_FOUND.</p>
+<h3>Eingabe</h3>
+<dl class="message-properties">
+  <dt>ad.user <span class="property-type">string</span></dt><dd>Standard-Property für den Benutzer. Abweichende Nachrichtenpfade werden in den erweiterten Einstellungen aktiviert.</dd>
+  <dt>ad.group <span class="property-type">string</span></dt><dd>Standard-Property für die Gruppe. Abweichende Nachrichtenpfade werden in den erweiterten Einstellungen aktiviert.</dd>
+  <dt class="optional">ad.userSearchField <span class="property-type">string</span></dt><dd>Überschreibt das konfigurierte Benutzer-Suchfeld.</dd>
+  <dt class="optional">ad.baseDN <span class="property-type">string</span></dt><dd>Überschreibt die konfigurierte Base DN für diese Nachricht.</dd>
+<dt class="optional">ad.includeErrorDetails <span class="property-type">boolean</span></dt><dd>Mit <code>msg.ad.includeErrorDetails = true</code> technische Fehlerdetails einschließen; standardmäßig aus. Details können interne Verzeichnisinformationen enthalten.</dd>
+</dl>
+<h3>Ergebnis</h3>
+<dl class="message-properties">
+  <dt>payload.success <span class="property-type">boolean</span></dt><dd><code>true</code>, wenn die Mitgliedschaftsprüfung ohne Eingabe-, Konfigurations- oder LDAP-Fehler abgeschlossen wurde.</dd>
+  <dt>payload.operation <span class="property-type">string</span></dt><dd>Immer <code>checkGroupMembership</code>.</dd>
+  <dt>payload.member <span class="property-type">boolean</span></dt><dd>Das eigentliche Mitgliedschaftsergebnis. <code>false</code> ist ein gültiges erfolgreiches Ergebnis.</dd>
+</dl>
+<h3>Ausgänge</h3>
+<ol class="node-ports"><li>Mitglied</li><li>Kein Mitglied / Fehler</li></ol>
+<h3>Gemeinsame Konfiguration</h3>
+<p>Priorität der Base DN: <code>msg.ad.baseDN</code>, Base DN der Node, Base DN aus Config, danach automatische RootDSE-Erkennung.</p>
+<h3>Konfiguration und Nachrichtenwerte</h3>
+<p>Den Benutzer über <code>msg.ad.user</code> übergeben: als sAMAccountName, userPrincipalName oder distinguishedName. Der Benutzer muss eindeutig aufgelöst werden. <code>msg.ad.userSearchField</code> überschreibt das Suchfeld.</p>
+<p>Die Gruppe über <code>msg.ad.group</code> übergeben: als Gruppenname, sAMAccountName oder distinguishedName.</p>
+<p>Verschachtelte Gruppenmitgliedschaften werden rekursiv geprüft.</p>
+<h3>Ein- und Ausgabepfade</h3>
+<p>Standardeingaben: <code>msg.ad.user</code>, <code>msg.ad.group</code>. Unter <b>Erweiterte Einstellungen → Eigene Eingabepfade verwenden</b> können abweichende Pfade aktiviert werden. Ohne diese Option werden gespeicherte eigene Eingabepfade ignoriert. Leere Felder verwenden jeweils den Standard.</p>
+<p>Ein Pfad ist relativ zu <code>msg</code>, z. B. <code>payload.username</code>; er enthält keine Benutzernamen, Passwörter oder anderen Eingabewerte. Ein vorangestelltes <code>msg.</code> ist optional. Fehlerhafte aktive Pfade werden im Editor markiert.</p>
+<p>Der <b>Ausgabepfad</b> ist davon unabhängig und bleibt auch bei ausgeschalteten eigenen Eingabepfaden wirksam. Leer bedeutet <code>msg.payload</code>. Mit <code>ad.result</code> bleibt die bisherige Payload erhalten. Die kompakte Pfadanzeige im Dialog zeigt die tatsächlich ausgewählten Pfade.</p>
+<h3>Gruppierte Einstellungen</h3>
+<p>Die Groupboxen fassen zusammengehörige Einstellungen zusammen. Abhängige Felder werden nach der aktuellen Editor-Konfiguration ein- und ausgeblendet. Ihre Werte bleiben gespeichert. Nachrichten-Overrides wirken weiterhin zur Laufzeit; zum Ändern eines inaktiven Ersatzwerts die zugehörige Option vorübergehend einschalten.</p>
+
+<p>TLS-Optionen stammen ausschließlich aus der AD-Konfiguration; ohne eigene TLS-Einstellungen gelten die Node.js-Standardeinstellungen. <code>msg.tlsOptions</code> wird ignoriert und vor der Weitergabe entfernt.</p>
+<h3>Fehlerausgabe</h3><p>Bei Fehlern wird zusätzlich <code>msg.error</code> gesetzt. Das Ergebnis enthält außerdem <code>error</code> am konfigurierten Ausgabepfad (standardmäßig <code>msg.payload.error</code>). <code>msg.error</code> bleibt ein fester Pfad, auch bei geändertem Ausgabepfad.</p>
+</script>

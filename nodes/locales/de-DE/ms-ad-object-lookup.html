@@ -1,0 +1,72 @@
+<script type="text/x-red" data-help-name="ms-ad-object-lookup">
+<p>Sucht typische Active-Directory-Objekte, ohne dass dafür ein LDAP-Filter von Hand geschrieben werden muss.</p>
+<h3>Eingabe</h3>
+<dl class="message-properties">
+  <dt>ad.searchValue <span class="property-type">string</span></dt><dd>Standardmäßiger Suchwert. Der Nachrichtenpfad ist in den erweiterten Einstellungen konfigurierbar.</dd>
+  <dt class="optional">ad.baseDN <span class="property-type">string</span></dt><dd>Überschreibt die konfigurierte Base DN für diese Nachricht.</dd>
+  <dt class="optional">ad.objectType / ad.searchField <span class="property-type">string</span></dt><dd>Überschreibt Objekttyp und Suchfeld der Node-Konfiguration.</dd>
+  <dt class="optional">ad.additionalAttributes <span class="property-type">array | string</span></dt><dd>Zusätzliche LDAP-Attribute, die zurückgegeben werden sollen.</dd>
+<dt class="optional">ad.includeErrorDetails <span class="property-type">boolean</span></dt><dd>Mit <code>msg.ad.includeErrorDetails = true</code> technische Fehlerdetails einschließen; standardmäßig aus. Details können interne Verzeichnisinformationen enthalten.</dd>
+<dt class="optional">ad.returnFirstOnly <span class="property-type">boolean</span></dt><dd>Überschreibt „Nur ersten Treffer zurückgeben“ pro Nachricht. Die Prüfung auf genau einen Treffer erfolgt zuvor.</dd>
+<dt class="optional">ad.returnRaw <span class="property-type">boolean</span></dt><dd>Überschreibt die Ausgabe der LDAP-Rohdaten unter <code>raw</code> am konfigurierten Ausgabepfad.</dd>
+</dl>
+<h3>Unterstützte Objekte</h3>
+<p>Unterstützt werden Benutzer, Gruppen, Computer, Kontakte, Organisationseinheiten, beliebige Objekte und eigene LDAP-Filter.</p>
+<h3>Ausgabe</h3>
+<p>Bei Fehlern wird zusätzlich <code>msg.error</code> gesetzt. Das Ergebnis enthält außerdem <code>error</code> am konfigurierten Ausgabepfad (standardmäßig <code>msg.payload.error</code>). <code>msg.error</code> bleibt ein fester Pfad, auch bei geändertem Ausgabepfad.</p>
+<dl class="message-properties">
+  <dt>payload.success <span class="property-type">boolean</span></dt><dd><code>true</code>, wenn die Suche ohne Eingabe-, Konfigurations- oder LDAP-Fehler abgeschlossen wurde.</dd>
+  <dt>payload.operation <span class="property-type">string</span></dt><dd>Immer <code>objectLookup</code>.</dd>
+  <dt>payload.count <span class="property-type">number</span></dt><dd>Anzahl der gefundenen Objekte.</dd>
+  <dt>payload.objects <span class="property-type">array</span></dt><dd>Stabiles Array mit allen zurückgegebenen Objekten.</dd>
+  <dt class="optional">payload.object <span class="property-type">object</span></dt><dd>Komfortausgabe, wenn genau ein Objekt gefunden wurde.</dd>
+  <dt class="optional">ad.dn <span class="property-type">string</span></dt><dd>Wird gesetzt, wenn „msg.ad.dn setzen“ aktiviert ist und genau ein Objekt mit DN gefunden wurde.</dd>
+  <dt class="optional">payload.raw <span class="property-type">object</span></dt><dd>Internes LDAP-Ergebnis, wenn die Rohdatenausgabe aktiviert ist.</dd>
+</dl>
+<h3>Details</h3>
+<p>Optionale Konto-, Beziehungs-, Inaktivitäts-, Zusammenfassungs- und Gruppenanalyse-Daten können im Editor aktiviert werden. „Genau ein Ergebnis verlangen“ eignet sich besonders vor Schreibaktionen.</p>
+<h3>Sperrstatus</h3>
+<p>Bei Benutzern lesen <code>accountStatus.locked</code> und <code>summary.locked</code> das Lockout-Bit <code>0x0010</code> aus <code>msDS-User-Account-Control-Computed</code>. Ein gesetztes Bit ergibt <code>true</code>, ein gelöschtes Bit <code>false</code>. Fehlt der berechnete Wert oder ist er ungültig, ist <code>locked</code> <code>null</code>. Verbraucher müssen dieses Feld als nullable behandeln. Ein positiver <code>lockoutTime</code> bedeutet nicht, dass das Konto noch gesperrt ist. Der Node fordert das berechnete Attribut an, wenn Kontostatus oder Zusammenfassung ausgegeben werden.</p>
+<h3>Gemeinsame Konfiguration</h3>
+<p>Priorität der Base DN: <code>msg.ad.baseDN</code>, Base DN der Node, Base DN aus Config, danach automatische RootDSE-Erkennung.</p>
+<p>Kommagetrennte LDAP-Attributnamen. <code>msg.ad.additionalAttributes</code> überschreibt diese Liste für diese Nachricht und akzeptiert ein Array oder eine kommagetrennte Zeichenkette.</p>
+<h3>Konfiguration und Nachrichtenwerte</h3>
+<p>Der Suchwert kommt aus dem ausgewählten Eingabepfad (Standard <code>msg.ad.searchValue</code>). Beim Objekttyp <b>Benutzerdefinierter LDAP-Filter</b> enthält er den vollständigen LDAP-Filter. <code>msg.ad.objectType</code>, <code>msg.ad.searchField</code> und <code>msg.ad.customSearchAttribute</code> überschreiben die entsprechenden Einstellungen.</p>
+<p><b>Genau einen Treffer verlangen</b> ist sinnvoll, wenn Object lookup als Resolve-DN-Schritt vor späteren Aktionen verwendet wird.
+    Die Option erzeugt klare Fehler, wenn die Suche mehrdeutig ist oder kein Objekt zurückliefert.
+    Diese Einstellungen können mit <code>msg.ad.requireExactlyOne</code> und <code>msg.ad.setAdDn</code> überschrieben werden.</p>
+<p>Wenn aktiviert, liest der Node automatisch <code>userAccountControl</code>, <code>lockoutTime</code>,
+    <code>accountExpires</code>, <code>lastLogonTimestamp</code>, <code>pwdLastSet</code> und für den Passwortablauf
+    <code>msDS-UserPasswordExpiryTimeComputed</code>. Zusätzlich liest er <code>msDS-User-Account-Control-Computed</code>,
+    sobald Kontostatus oder Zusammenfassung ausgegeben werden.
+    <code>locked</code> ist <code>true</code>, wenn das Lockout-Bit <code>0x0010</code> gesetzt ist, <code>false</code>, wenn dieses Bit gelöscht ist,
+    und <code>null</code>, wenn der berechnete Wert fehlt oder ungültig ist. <code>locked</code> ist nullable und muss so behandelt werden.
+    Ein positiver <code>lockoutTime</code> entscheidet den Sperrstatus nicht.
+    Die Ausgabe enthält ein normalisiertes <code>accountStatus</code>-Objekt.
+    <code>passwordExpired</code> wird bewusst noch nicht berechnet.
+    Diese Einstellungen können mit <code>msg.ad.returnAccountStatus</code>,
+    <code>msg.ad.returnPasswordExpiration</code> und <code>msg.ad.passwordExpirationWarningDays</code> überschrieben werden.</p>
+<p>Manager und Direct Reports können auch je Nachricht gesteuert werden mit
+    <code>msg.ad.returnManager</code>, <code>msg.ad.managerAttributes</code>,
+    <code>msg.ad.returnDirectReports</code> und <code>msg.ad.directReportAttributes</code>.</p>
+<p>Stale-Status und Zusammenfassung können auch mit <code>msg.ad.returnStaleStatus</code>,
+    <code>msg.ad.staleThresholdDays</code> und <code>msg.ad.returnSummary</code> gesteuert werden.
+    Bei Benutzern verwendet <code>summary.locked</code> dasselbe Lockout-Bit <code>0x0010</code> aus
+    <code>msDS-User-Account-Control-Computed</code> wie <code>accountStatus.locked</code>.
+    Der Node fordert dieses Attribut an, wenn eine der beiden Ausgaben aktiv ist.
+    Ein fehlender oder ungültiger Wert ergibt <code>null</code>; <code>locked</code> ist nullable.</p>
+<p>Gruppendetails werden verwendet, wenn <code>Objekttyp</code> auf <code>Gruppe</code> steht.
+    Sie können mit <code>msg.ad.groupDetails</code>, <code>msg.ad.memberFilter</code>,
+    <code>msg.ad.returnNestedGroups</code>, <code>msg.ad.returnEffectiveMembers</code>,
+    <code>msg.ad.returnMemberCount</code>, <code>msg.ad.returnEmptyGroupStatus</code>,
+    <code>msg.ad.returnGroupNestingDepth</code> und <code>msg.ad.groupNestingDepthLimit</code> überschrieben werden.</p>
+<h3>Ein- und Ausgabepfade</h3>
+<p>Standardeingaben: <code>msg.ad.searchValue</code>. Unter <b>Erweiterte Einstellungen → Eigene Eingabepfade verwenden</b> können abweichende Pfade aktiviert werden. Ohne diese Option werden gespeicherte eigene Eingabepfade ignoriert. Leere Felder verwenden jeweils den Standard.</p>
+<p>Ein Pfad ist relativ zu <code>msg</code>, z. B. <code>payload.username</code>; er enthält keine Benutzernamen, Passwörter oder anderen Eingabewerte. Ein vorangestelltes <code>msg.</code> ist optional. Fehlerhafte aktive Pfade werden im Editor markiert.</p>
+<p>Der <b>Ausgabepfad</b> ist davon unabhängig und bleibt auch bei ausgeschalteten eigenen Eingabepfaden wirksam. Leer bedeutet <code>msg.payload</code>. Mit <code>ad.result</code> bleibt die bisherige Payload erhalten. Die kompakte Pfadanzeige im Dialog zeigt die tatsächlich ausgewählten Pfade.</p>
+<p>„Nur ersten Treffer zurückgeben“ begrenzt die Ausgabe auf den ersten Treffer. „Genau einen Treffer verlangen“ meldet bei keinem oder mehreren Treffern einen Fehler, bevor eine Begrenzung erfolgt. <code>msg.ad.dn</code> wird nur bei genau einem ursprünglichen Treffer mit DN gesetzt. LDAP-Rohdaten stehen unter <code>raw</code> im konfigurierten Ausgabepfad.</p>
+<h3>Gruppierte Einstellungen</h3>
+<p>Die Groupboxen fassen zusammengehörige Einstellungen zusammen. Abhängige Felder werden nach der aktuellen Editor-Konfiguration ein- und ausgeblendet. Ihre Werte bleiben gespeichert. Nachrichten-Overrides wirken weiterhin zur Laufzeit; zum Ändern eines inaktiven Ersatzwerts die zugehörige Option vorübergehend einschalten.</p>
+<p>Benutzerstatus und Organisation sind einklappbar; gespeicherte aktive Optionen öffnen diese Gruppen beim Bearbeiten. Warntage erscheinen nur bei Passwortablauf. Dieser enthält bereits den Kontostatus. Manager- und Report-Attribute erscheinen nur bei der jeweiligen Ausgabe. Die Inaktivitätsschwelle gilt für Benutzer und Computer sowohl beim Inaktivitätsstatus als auch bei der Zusammenfassung.</p><p>Jede Gruppenausgabe außer „nur Gruppe“ enthält bereits verschachtelte Gruppen, Mitgliederzahlen, Leerstatus und Verschachtelungstiefe; das Tiefenlimit bleibt daher sichtbar. Rekursive Mitglieder sind bei „rekursive Mitglieder“ und „alle Details“ ebenfalls enthalten. Der Mitgliederfilter betrifft nur ausgegebene Mitgliederlisten, nicht Zähler, übergeordnete Gruppen oder ausschließlich verschachtelte Gruppen. „Nur ersten Treffer“ wird bei gefordertem Einzelresultat ausgeblendet, da die Eindeutigkeitsprüfung zuerst erfolgt.</p>
+<p>TLS-Optionen stammen ausschließlich aus der AD-Konfiguration; ohne eigene TLS-Einstellungen gelten die Node.js-Standardeinstellungen. <code>msg.tlsOptions</code> wird ignoriert und vor der Weitergabe entfernt.</p>
+</script>

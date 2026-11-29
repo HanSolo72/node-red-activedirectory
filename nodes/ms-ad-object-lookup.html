@@ -1,0 +1,401 @@
+<script type="text/javascript" src="resources/@hansolo72/node-red-activedirectory/hansolo-ad-editor.js"></script>
+<link rel="stylesheet" href="resources/@hansolo72/node-red-activedirectory/hansolo-ad-editor.css">
+<script type="text/javascript">
+(function () {
+
+    RED.nodes.registerType('ms-ad-object-lookup', {
+      category: 'Active Directory',
+      color: '#0E9EFF',
+      defaults: {
+        name: {
+          value: ""
+        },
+        configName: {
+          value: "",
+          type: "ms-ad-config"
+        },
+        baseDN: {
+          value: ""
+        },
+        objectType: {
+          value: "user"
+        },
+        searchField: {
+          value: "sAMAccountName"
+        },
+        customSearchAttribute: {
+          value: ""
+        },
+        customInputPaths: {
+          value: false
+        },
+        searchValueProperty: {
+          value: "",
+          validate: HanSoloAdEditor.validateInputPath
+        },
+        outputProperty: {
+          value: "",
+          validate: HanSoloAdEditor.validatePath
+        },
+        additionalAttributes: {
+          value: ""
+        },
+        returnFirstOnly: {
+          value: false
+        },
+        requireExactlyOne: {
+          value: false
+        },
+        setAdDn: {
+          value: false
+        },
+        returnAccountStatus: {
+          value: false
+        },
+        returnPasswordExpiration: {
+          value: false
+        },
+        passwordExpirationWarningDays: {
+          value: 14
+        },
+        returnManager: {
+          value: false
+        },
+        managerAttributes: {
+          value: "displayName, mail, sAMAccountName"
+        },
+        returnDirectReports: {
+          value: false
+        },
+        directReportAttributes: {
+          value: "displayName, mail, sAMAccountName, department"
+        },
+        returnStaleStatus: {
+          value: false
+        },
+        staleThresholdDays: {
+          value: 90
+        },
+        returnSummary: {
+          value: false
+        },
+        returnRaw: {
+          value: false
+        },
+        groupDetails: {
+          value: "groupOnly"
+        },
+        memberFilter: {
+          value: "all"
+        },
+        returnNestedGroups: {
+          value: false
+        },
+        returnEffectiveMembers: {
+          value: false
+        },
+        returnMemberCount: {
+          value: false
+        },
+        returnEmptyGroupStatus: {
+          value: false
+        },
+        returnGroupNestingDepth: {
+          value: false
+        },
+        groupNestingDepthLimit: {
+          value: 25
+        }
+      },
+      inputs: 1,
+      outputs: 1,
+      icon: "font-awesome/fa-sitemap",
+      paletteLabel: HanSoloAdEditor.text("ms-ad-object-lookup", "palette.object_lookup", "Object lookup"),
+      label: function () {
+        if (this.name) {
+          return this.name;
+        }
+
+        switch (this.objectType) {
+          case "user":
+            return HanSoloAdEditor.text("ms-ad-object-lookup", "labelRuntime.user_lookup", "User lookup");
+          case "group":
+            return HanSoloAdEditor.text("ms-ad-object-lookup", "labelRuntime.group_lookup", "Group lookup");
+          case "computer":
+            return HanSoloAdEditor.text("ms-ad-object-lookup", "labelRuntime.computer_lookup", "Computer lookup");
+          case "contact":
+            return HanSoloAdEditor.text("ms-ad-object-lookup", "labelRuntime.contact_lookup", "Contact lookup");
+          case "organizationalUnit":
+            return HanSoloAdEditor.text("ms-ad-object-lookup", "labelRuntime.ou_lookup", "OU lookup");
+          case "any":
+            return HanSoloAdEditor.text("ms-ad-object-lookup", "palette.object_lookup", "Object lookup");
+          case "custom":
+            return HanSoloAdEditor.text("ms-ad-object-lookup", "labelRuntime.ldap_filter_lookup", "LDAP filter lookup");
+          default:
+            return HanSoloAdEditor.text("ms-ad-object-lookup", "palette.object_lookup", "Object lookup");
+        }
+      },
+      oneditprepare: function () {
+        HanSoloAdEditor.prepareInputPaths(this);
+        HanSoloAdEditor.prepareDependencies("ms-ad-object-lookup");
+      },
+      oneditsave: HanSoloAdEditor.finishInputPaths,
+      oneditcancel: HanSoloAdEditor.finishInputPaths
+    });
+})();
+</script>
+
+<script type="text/x-red" data-template-name="ms-ad-object-lookup">
+  <div class="form-row hansolo-ad-inline-row">
+    <label for="node-input-name" data-i18n="[html]hansoloAd.labels.name"><i class="fa fa-tag"></i> Name</label>
+    <input type="text" id="node-input-name" placeholder="Name" data-i18n="[placeholder]hansoloAd.placeholders.name">
+  </div>
+
+  <fieldset class="hansolo-ad-group">
+    <legend data-i18n="[html]hansoloAd.headings.active_directory">Active Directory</legend>
+    <div class="form-row hansolo-ad-inline-row">
+      <label for="node-input-configName" data-i18n="[html]hansoloAd.labels.config"><i class="fa fa-cog"></i> Config</label>
+      <input type="text" id="node-input-configName">
+    </div>
+
+    <div class="form-row hansolo-ad-inline-row">
+      <label for="node-input-baseDN" data-i18n="[html]hansoloAd.labels.base_dn"><i class="fa fa-sitemap"></i> Base DN</label>
+      <input type="text" id="node-input-baseDN" placeholder="DC=example,DC=com (optional, auto-detected if empty)" data-i18n="[placeholder]hansoloAd.placeholders.dc_example_dc_com_optional_auto_detected_if_empty">
+    </div>
+  </fieldset>
+
+  <fieldset class="hansolo-ad-group">
+    <legend data-i18n="[html]hansoloAd.headings.lookup">Lookup</legend>
+    <div class="form-row hansolo-ad-inline-row">
+      <label for="node-input-objectType" data-i18n="[html]hansoloAd.labels.object_type"><i class="fa fa-sitemap"></i> Object type</label>
+      <select id="node-input-objectType">
+        <option value="user" data-i18n="hansoloAd.options.user">User</option>
+        <option value="group" data-i18n="hansoloAd.options.group">Group</option>
+        <option value="computer" data-i18n="hansoloAd.options.computer">Computer</option>
+        <option value="contact" data-i18n="hansoloAd.options.contact">Contact</option>
+        <option value="organizationalUnit" data-i18n="hansoloAd.options.organizational_unit">Organizational Unit</option>
+        <option value="any" data-i18n="hansoloAd.options.any_object">Any object</option>
+        <option value="custom" data-i18n="hansoloAd.options.custom_ldap_filter">Custom LDAP filter</option>
+      </select>
+    </div>
+
+    <div class="form-row hansolo-ad-inline-row" data-ad-visible="searchField">
+      <label for="node-input-searchField" data-i18n="[html]hansoloAd.labels.search_field"><i class="fa fa-search"></i> Search field</label>
+      <select id="node-input-searchField">
+        <option value="sAMAccountName" data-i18n="hansoloAd.options.samaccountname">sAMAccountName</option>
+        <option value="userPrincipalName" data-i18n="hansoloAd.options.userprincipalname">userPrincipalName</option>
+        <option value="cn" data-i18n="hansoloAd.options.cn">cn</option>
+        <option value="name" data-i18n="hansoloAd.options.name">name</option>
+        <option value="mail" data-i18n="hansoloAd.options.mail">mail</option>
+        <option value="displayName" data-i18n="hansoloAd.options.displayname">displayName</option>
+        <option value="distinguishedName" data-i18n="hansoloAd.options.distinguishedname">distinguishedName</option>
+        <option value="dNSHostName" data-i18n="hansoloAd.options.dnshostname">dNSHostName</option>
+        <option value="custom" data-i18n="hansoloAd.options.custom_attribute">Custom attribute</option>
+      </select>
+    </div>
+
+    <div class="form-row hansolo-ad-inline-row" data-ad-visible="customAttribute">
+      <label for="node-input-customSearchAttribute" data-i18n="[html]hansoloAd.labels.custom_attribute"><i class="fa fa-edit"></i> Custom attribute</label>
+      <input type="text" id="node-input-customSearchAttribute" placeholder="employeeID" data-i18n="[placeholder]hansoloAd.placeholders.employeeid">
+    </div>
+
+    <div class="form-row hansolo-ad-checkbox-row" data-ad-visible="firstOnly">
+      <label class="hansolo-ad-checkbox-label" for="node-input-returnFirstOnly">
+        <input type="checkbox" id="node-input-returnFirstOnly">
+        <span data-i18n="hansoloAd.texts.return_only_the_first_matching_object">Return first match only</span>
+      </label>
+    </div>
+
+    <div class="form-row hansolo-ad-checkbox-row">
+      <label class="hansolo-ad-checkbox-label" for="node-input-requireExactlyOne">
+        <input type="checkbox" id="node-input-requireExactlyOne">
+        <span data-i18n="hansoloAd.texts.return_an_error_if_no_object_or_more_than_one_object_is_found">Require exactly one match</span>
+      </label>
+    </div>
+
+    <div class="form-row hansolo-ad-checkbox-row">
+      <label class="hansolo-ad-checkbox-label" for="node-input-setAdDn">
+        <input type="checkbox" id="node-input-setAdDn">
+        <span data-i18n="[html]hansoloAd.texts.set_msg_ad_dn_when_exactly_one_object_with_a_dn_is_found">Set <code>msg.ad.dn</code></span>
+      </label>
+    </div>
+  </fieldset>
+
+  <details class="hansolo-ad-group hansolo-ad-collapsible" data-ad-visible="user" data-open-when="returnAccountStatus,returnPasswordExpiration">
+    <summary data-i18n="[html]hansoloAd.headings.user_status">User status</summary>
+    <div class="form-row hansolo-ad-checkbox-row" data-ad-visible="accountStatus">
+      <label class="hansolo-ad-checkbox-label" for="node-input-returnAccountStatus">
+        <input type="checkbox" id="node-input-returnAccountStatus">
+        <span data-i18n="hansoloAd.texts.return_calculated_ad_account_status_for_users">Return account status</span>
+      </label>
+    </div>
+
+    <div class="form-row hansolo-ad-checkbox-row">
+      <label class="hansolo-ad-checkbox-label" for="node-input-returnPasswordExpiration">
+        <input type="checkbox" id="node-input-returnPasswordExpiration">
+        <span data-i18n="hansoloAd.texts.return_calculated_password_expiration_details_for_users">Return password expiration</span>
+      </label>
+    </div>
+    <p class="hansolo-ad-dependent-note" data-ad-visible="accountIncluded" data-i18n="hansoloAd.texts.password_includes_account">Password expiration includes account status.</p>
+
+    <div class="form-row hansolo-ad-inline-row" data-ad-visible="passwordWarning">
+      <label for="node-input-passwordExpirationWarningDays" data-i18n="[html]hansoloAd.labels.warning_days"><i class="fa fa-exclamation-triangle"></i> Warning days</label>
+      <input type="number" id="node-input-passwordExpirationWarningDays" min="0" placeholder="14" data-i18n="[placeholder]hansoloAd.placeholders.14">
+    </div>
+  </details>
+
+  <details class="hansolo-ad-group hansolo-ad-collapsible" data-ad-visible="user" data-open-when="returnManager,returnDirectReports">
+    <summary data-i18n="[html]hansoloAd.headings.organization">Organization</summary>
+    <div class="form-row hansolo-ad-checkbox-row">
+      <label class="hansolo-ad-checkbox-label" for="node-input-returnManager">
+        <input type="checkbox" id="node-input-returnManager">
+        <span data-i18n="hansoloAd.texts.resolve_the_user_s_manager_dn_to_a_user_object">Resolve manager</span>
+      </label>
+    </div>
+
+    <div class="form-row hansolo-ad-inline-row" data-ad-visible="managerAttributes">
+      <label for="node-input-managerAttributes" data-i18n="[html]hansoloAd.labels.manager_attributes"><i class="fa fa-list"></i> Manager attributes</label>
+      <input type="text" id="node-input-managerAttributes" placeholder="displayName, mail, sAMAccountName" data-i18n="[placeholder]hansoloAd.placeholders.displayname_mail_samaccountname">
+    </div>
+
+    <div class="form-row hansolo-ad-checkbox-row">
+      <label class="hansolo-ad-checkbox-label" for="node-input-returnDirectReports">
+        <input type="checkbox" id="node-input-returnDirectReports">
+        <span data-i18n="hansoloAd.texts.resolve_the_user_s_directreports_dns_to_user_objects">Resolve direct reports</span>
+      </label>
+    </div>
+
+    <div class="form-row hansolo-ad-inline-row" data-ad-visible="reportAttributes">
+      <label for="node-input-directReportAttributes" data-i18n="[html]hansoloAd.labels.report_attributes"><i class="fa fa-list"></i> Report attributes</label>
+      <input type="text" id="node-input-directReportAttributes" placeholder="displayName, mail, sAMAccountName, department" data-i18n="[placeholder]hansoloAd.placeholders.displayname_mail_samaccountname_department">
+    </div>
+  </details>
+
+  <fieldset class="hansolo-ad-group">
+    <legend data-i18n="[html]hansoloAd.headings.evaluation">Evaluation</legend>
+    <div class="form-row hansolo-ad-checkbox-row" data-ad-visible="staleOptions">
+      <label class="hansolo-ad-checkbox-label" for="node-input-returnStaleStatus">
+        <input type="checkbox" id="node-input-returnStaleStatus">
+        <span data-i18n="hansoloAd.texts.evaluate_inactive_users_and_computers_by_lastlogontimestamp">Return inactivity status</span>
+      </label>
+    </div>
+
+    <div class="form-row hansolo-ad-inline-row" data-ad-visible="staleThreshold">
+      <label for="node-input-staleThresholdDays" data-i18n="[html]hansoloAd.labels.inactive_days"><i class="fa fa-hourglass-half"></i> Inactive days</label>
+      <input type="number" id="node-input-staleThresholdDays" min="0" placeholder="90" data-i18n="[placeholder]hansoloAd.placeholders.90">
+    </div>
+
+    <div class="form-row hansolo-ad-checkbox-row">
+      <label class="hansolo-ad-checkbox-label" for="node-input-returnSummary">
+        <input type="checkbox" id="node-input-returnSummary">
+        <span data-i18n="hansoloAd.texts.return_a_compact_dashboard_friendly_object_summary">Return summary</span>
+      </label>
+    </div>
+
+    <div class="form-row hansolo-ad-checkbox-row">
+      <label class="hansolo-ad-checkbox-label" for="node-input-returnRaw">
+        <input type="checkbox" id="node-input-returnRaw">
+        <span data-i18n="[html]hansoloAd.texts.include_the_internal_ldap_result_in_msg_payload_raw">Return raw LDAP data</span>
+      </label>
+    </div>
+  </fieldset>
+
+  <fieldset class="hansolo-ad-group" data-ad-visible="group">
+    <legend data-i18n="[html]hansoloAd.headings.group_details">Group details</legend>
+    <div class="form-row hansolo-ad-inline-row">
+      <label for="node-input-groupDetails" data-i18n="[html]hansoloAd.labels.group_return"><i class="fa fa-users"></i> Group return</label>
+      <select id="node-input-groupDetails">
+        <option value="groupOnly" data-i18n="hansoloAd.options.group_only">group only</option>
+        <option value="directMembers" data-i18n="hansoloAd.options.direct_members">direct members</option>
+        <option value="recursiveMembers" data-i18n="hansoloAd.options.recursive_members">recursive members</option>
+        <option value="memberOf" data-i18n="hansoloAd.options.memberof">memberOf</option>
+        <option value="allDetails" data-i18n="hansoloAd.options.all_details">all details</option>
+      </select>
+    </div>
+    <p class="hansolo-ad-dependent-note" data-ad-visible="effectiveMembersIncluded" data-i18n="hansoloAd.texts.effective_members_included">Recursive members are included in this group view.</p>
+    <p class="hansolo-ad-dependent-note" data-ad-visible="groupAnalysisIncluded" data-i18n="hansoloAd.texts.group_analysis_included">Included: nested groups, member counts, empty status and nesting depth.</p>
+
+    <div class="form-row hansolo-ad-inline-row" data-ad-visible="memberFilter">
+      <label for="node-input-memberFilter" data-i18n="[html]hansoloAd.labels.member_filter"><i class="fa fa-filter"></i> Member filter</label>
+      <select id="node-input-memberFilter">
+        <option value="all" data-i18n="hansoloAd.options.all">all</option>
+        <option value="users" data-i18n="hansoloAd.options.users_only">users only</option>
+        <option value="groups" data-i18n="hansoloAd.options.groups_only">groups only</option>
+        <option value="computers" data-i18n="hansoloAd.options.computers_only">computers only</option>
+      </select>
+    </div>
+
+    <div class="form-row hansolo-ad-checkbox-row" data-ad-visible="groupAnalysisOptions">
+      <label class="hansolo-ad-checkbox-label" for="node-input-returnNestedGroups">
+        <input type="checkbox" id="node-input-returnNestedGroups">
+        <span data-i18n="hansoloAd.texts.return_nested_child_groups">Return nested groups</span>
+      </label>
+    </div>
+
+    <div class="form-row hansolo-ad-checkbox-row" data-ad-visible="effectiveMembersOption">
+      <label class="hansolo-ad-checkbox-label" for="node-input-returnEffectiveMembers">
+        <input type="checkbox" id="node-input-returnEffectiveMembers">
+        <span data-i18n="hansoloAd.texts.return_effective_recursive_members">Return recursive members</span>
+      </label>
+    </div>
+
+    <div class="form-row hansolo-ad-checkbox-row" data-ad-visible="groupAnalysisOptions">
+      <label class="hansolo-ad-checkbox-label" for="node-input-returnMemberCount">
+        <input type="checkbox" id="node-input-returnMemberCount">
+        <span data-i18n="hansoloAd.texts.return_direct_nested_and_effective_member_counts">Return member counts</span>
+      </label>
+    </div>
+
+    <div class="form-row hansolo-ad-checkbox-row" data-ad-visible="groupAnalysisOptions">
+      <label class="hansolo-ad-checkbox-label" for="node-input-returnEmptyGroupStatus">
+        <input type="checkbox" id="node-input-returnEmptyGroupStatus">
+        <span data-i18n="hansoloAd.texts.return_whether_the_group_has_no_direct_members">Return empty status</span>
+      </label>
+    </div>
+
+    <div class="form-row hansolo-ad-checkbox-row" data-ad-visible="groupAnalysisOptions">
+      <label class="hansolo-ad-checkbox-label" for="node-input-returnGroupNestingDepth">
+        <input type="checkbox" id="node-input-returnGroupNestingDepth">
+        <span data-i18n="hansoloAd.texts.calculate_child_group_nesting_depth">Calculate nesting depth</span>
+      </label>
+    </div>
+
+    <div class="form-row hansolo-ad-inline-row" data-ad-visible="depthLimit">
+      <label for="node-input-groupNestingDepthLimit" data-i18n="[html]hansoloAd.labels.depth_limit"><i class="fa fa-stop-circle"></i> Depth limit</label>
+      <input type="number" id="node-input-groupNestingDepthLimit" min="1" placeholder="25" data-i18n="[placeholder]hansoloAd.placeholders.25">
+    </div>
+  </fieldset>
+
+  <fieldset class="hansolo-ad-group">
+    <legend data-i18n="[html]hansoloAd.headings.output">Output</legend>
+    <div class="form-row hansolo-ad-inline-row">
+      <label for="node-input-additionalAttributes" data-i18n="[html]hansoloAd.labels.additional_attributes"><i class="fa fa-list"></i> Additional attributes</label>
+      <input type="text" id="node-input-additionalAttributes" placeholder="displayName, mail, department" data-i18n="[placeholder]hansoloAd.placeholders.displayname_mail_department">
+    </div>
+  </fieldset>
+
+  <div class="hansolo-ad-message-summary">
+    <div><span data-i18n="hansoloAd.texts.input_paths">Input:</span> <span><code class="hansolo-ad-input-path" data-input-property="searchValueProperty" data-default-path="ad.searchValue">msg.ad.searchValue</code></span></div>
+    <div><span data-i18n="hansoloAd.texts.output_path">Result in:</span> <code class="hansolo-ad-output-path">msg.payload</code></div>
+  </div>
+
+  <details id="hansolo-ad-advanced-settings" class="hansolo-ad-group hansolo-ad-advanced-settings">
+    <summary data-i18n="hansoloAd.headings.advanced_settings">Advanced settings</summary>
+    <div class="form-row hansolo-ad-checkbox-row">
+      <label class="hansolo-ad-checkbox-label" for="node-input-customInputPaths">
+        <input type="checkbox" id="node-input-customInputPaths">
+        <span data-i18n="hansoloAd.texts.use_custom_input_paths">Use custom input paths</span>
+      </label>
+    </div>
+    <div id="hansolo-ad-custom-input-paths" hidden>
+      <div class="form-row hansolo-ad-inline-row">
+        <label for="node-input-searchValueProperty" data-i18n="[html]hansoloAd.labels.search_value_property"><i class="fa fa-code"></i> Message path to search value</label>
+        <input type="text" id="node-input-searchValueProperty" placeholder="ad.searchValue" data-i18n="[placeholder]hansoloAd.placeholders.ad_searchvalue">
+      </div>
+    </div>
+    <div class="form-row hansolo-ad-inline-row">
+      <label for="node-input-outputProperty" data-i18n="[html]hansoloAd.labels.output_property"><i class="fa fa-share-square-o"></i> Output path</label>
+      <input type="text" id="node-input-outputProperty" placeholder="payload" data-i18n="[placeholder]hansoloAd.placeholders.payload">
+    </div>
+  </details>
+</script>

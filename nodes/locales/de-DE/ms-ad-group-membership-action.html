@@ -1,0 +1,33 @@
+<script type="text/x-red" data-help-name="ms-ad-group-membership-action">
+<p>Stellt sicher, dass ein eindeutig aufgelöster Benutzer direkt Mitglied einer Active-Directory-Gruppe ist oder dort nicht vorhanden ist.</p>
+<h3>Eingabe</h3><dl class="message-properties"><dt>ad.user <span class="property-type">string</span></dt><dd>Standard-Property für den Benutzer; abweichende Nachrichtenpfade werden in den erweiterten Einstellungen aktiviert.</dd><dt>ad.group <span class="property-type">string</span></dt><dd>Standard-Property für die Gruppe; abweichende Nachrichtenpfade werden in den erweiterten Einstellungen aktiviert.</dd><dt class="optional">ad.userSearchField <span class="property-type">string</span></dt><dd>Überschreibt das konfigurierte Benutzer-Suchfeld.</dd><dt class="optional">ad.groupSearchField <span class="property-type">string</span></dt><dd>Überschreibt das konfigurierte Gruppen-Suchfeld.</dd><dt class="optional">ad.desiredState <span class="property-type">string</span></dt><dd><code>present</code> oder <code>absent</code>.</dd><dt class="optional">ad.dryRun <span class="property-type">boolean</span></dt><dd>Überschreibt den Testlauf.</dd><dt class="optional">ad.baseDN <span class="property-type">string</span></dt><dd>Überschreibt die konfigurierte Base DN.</dd><dt class="optional">ad.includeErrorDetails <span class="property-type">boolean</span></dt><dd>Mit <code>msg.ad.includeErrorDetails = true</code> technische Fehlerdetails einschließen; standardmäßig aus. Details können interne Verzeichnisinformationen enthalten.</dd>
+</dl>
+<h3>Zielzustand</h3>
+<ul><li><b>Mitglied soll vorhanden sein</b>: fügt den aufgelösten Benutzer-DN dem Attribut <code>member</code> der Gruppe hinzu, wenn er fehlt.</li><li><b>Mitglied soll fehlen</b>: entfernt den aufgelösten Benutzer-DN, wenn er direkt vorhanden ist.</li></ul>
+<h3>Ausgabe</h3>
+<p>Bei Fehlern wird zusätzlich <code>msg.error</code> gesetzt. Das Ergebnis enthält außerdem <code>error</code> am konfigurierten Ausgabepfad (standardmäßig <code>msg.payload.error</code>). <code>msg.error</code> bleibt ein fester Pfad, auch bei geändertem Ausgabepfad.</p><pre>{
+  "success": true,
+  "operation": "ensureMemberPresent",
+  "dryRun": true,
+  "desiredState": "present",
+  "changed": true,
+  "alreadyInDesiredState": false
+}</pre>
+<h3>Sicherheit</h3><p>Benutzer und Gruppe müssen jeweils eindeutig auf genau ein Objekt aufgelöst werden. Der Testlauf ist standardmäßig aktiviert.</p>
+<h3>Gemeinsame Konfiguration</h3>
+<p>Priorität der Base DN: <code>msg.ad.baseDN</code>, Base DN der Node, Base DN aus Config, danach automatische RootDSE-Erkennung.</p>
+<p>Testlauf ist standardmäßig aktiviert. Änderungen werden ermittelt und gemeldet, ohne Active Directory zu ändern. <code>msg.ad.dryRun</code> überschreibt diese Einstellung für diese Nachricht.</p>
+<h3>Konfiguration und Nachrichtenwerte</h3>
+<p>Den Benutzer über <code>msg.ad.user</code> übergeben: als sAMAccountName, userPrincipalName oder distinguishedName. Der Benutzer muss eindeutig aufgelöst werden. <code>msg.ad.userSearchField</code> überschreibt das Suchfeld.</p>
+<p>Die Gruppe über <code>msg.ad.group</code> übergeben: als Gruppenname, sAMAccountName oder distinguishedName.</p>
+<p><code>msg.ad.groupSearchField</code> überschreibt das konfigurierte Gruppensuchfeld für diese Nachricht. Benutzer und Gruppe müssen jeweils genau einen DN ergeben. Nur die direkte Gruppenmitgliedschaft wird geändert.</p>
+<p>Dieser Node ist idempotent. Wenn die direkte Gruppenmitgliedschaft bereits dem Zielzustand entspricht, wird keine Schreiboperation ausgeführt.</p>
+<h3>Ein- und Ausgabepfade</h3>
+<p>Standardeingaben: <code>msg.ad.user</code>, <code>msg.ad.group</code>. Unter <b>Erweiterte Einstellungen → Eigene Eingabepfade verwenden</b> können abweichende Pfade aktiviert werden. Ohne diese Option werden gespeicherte eigene Eingabepfade ignoriert. Leere Felder verwenden jeweils den Standard.</p>
+<p>Ein Pfad ist relativ zu <code>msg</code>, z. B. <code>payload.username</code>; er enthält keine Benutzernamen, Passwörter oder anderen Eingabewerte. Ein vorangestelltes <code>msg.</code> ist optional. Fehlerhafte aktive Pfade werden im Editor markiert.</p>
+<p>Der <b>Ausgabepfad</b> ist davon unabhängig und bleibt auch bei ausgeschalteten eigenen Eingabepfaden wirksam. Leer bedeutet <code>msg.payload</code>. Mit <code>ad.result</code> bleibt die bisherige Payload erhalten. Die kompakte Pfadanzeige im Dialog zeigt die tatsächlich ausgewählten Pfade.</p>
+<h3>Gruppierte Einstellungen</h3>
+<p>Die Groupboxen fassen zusammengehörige Einstellungen zusammen. Abhängige Felder werden nach der aktuellen Editor-Konfiguration ein- und ausgeblendet. Ihre Werte bleiben gespeichert. Nachrichten-Overrides wirken weiterhin zur Laufzeit; zum Ändern eines inaktiven Ersatzwerts die zugehörige Option vorübergehend einschalten.</p>
+
+<p>TLS-Optionen stammen ausschließlich aus der AD-Konfiguration; ohne eigene TLS-Einstellungen gelten die Node.js-Standardeinstellungen. <code>msg.tlsOptions</code> wird ignoriert und vor der Weitergabe entfernt.</p>
+</script>

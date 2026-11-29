@@ -1,0 +1,41 @@
+<script type="text/x-red" data-help-name="ms-ad-authenticate-user">
+<p>Authenticates an Active Directory user and can optionally require recursive membership in a group.</p>
+<p>Required-group authorization includes the user's primary group and its ancestors. A missing required group returns GROUP_NOT_FOUND, including when specified by DN.</p>
+<h3>Input</h3>
+<dl class="message-properties">
+  <dt>ad.username <span class="property-type">string</span></dt><dd>Default username input. The property path is configurable.</dd>
+  <dt>ad.password <span class="property-type">string</span></dt><dd>Default password input. The property path is configurable; credential fields are removed before output.</dd>
+  <dt class="optional">ad.requiredGroup <span class="property-type">string</span></dt><dd>Overrides the configured required group.</dd>
+  <dt class="optional">ad.additionalAttributes <span class="property-type">array | string</span></dt><dd>Overrides the configured additional user attributes.</dd>
+  <dt class="optional">ad.baseDN <span class="property-type">string</span></dt><dd>Overrides the configured Base DN for this message.</dd>
+<dt class="optional">ad.includeErrorDetails <span class="property-type">boolean</span></dt><dd>Set <code>msg.ad.includeErrorDetails = true</code> to include technical error details; disabled by default. Details may contain internal directory information.</dd>
+</dl>
+<h3>Result</h3>
+<dl class="message-properties">
+  <dt>payload.success <span class="property-type">boolean</span></dt><dd>Indicates whether the node could perform the authentication evaluation. A valid negative authentication result can therefore still have <code>success: true</code>.</dd>
+  <dt>payload.operation <span class="property-type">string</span></dt><dd>Always <code>authenticateUser</code>.</dd>
+  <dt>payload.authenticated <span class="property-type">boolean</span></dt><dd>Whether the supplied credentials were accepted.</dd>
+  <dt>payload.authorized <span class="property-type">boolean</span></dt><dd>Whether the authenticated user satisfies the optional required-group check.</dd>
+</dl>
+<h3>Outputs</h3>
+<ol class="node-ports"><li>Authenticated / authorized</li><li>Not authenticated, not authorized or error</li></ol>
+<h3>Group membership</h3>
+<p>If a required group is configured, nested memberships are checked recursively.</p>
+<h3>Common configuration</h3>
+<p>Base DN precedence: <code>msg.ad.baseDN</code>, node Base DN, Config Base DN, then automatic RootDSE detection.</p>
+<p>Comma-separated LDAP attribute names. <code>msg.ad.additionalAttributes</code> overrides this list for this message and accepts an array or a comma-separated string.</p>
+<h3>Configuration and message values</h3>
+<p>Property paths are relative to <code>msg</code>. Default input is <code>msg.ad.username</code> and <code>msg.ad.password</code>.
+    The password is removed from the message before the node sends its output.</p>
+<p>Optional. If set, the authenticated user must be a member of this Active Directory group.
+    You can enter the group name, sAMAccountName, or full distinguishedName. Nested group memberships are checked recursively.</p>
+<h3>Input and output paths</h3>
+<p>Default inputs: <code>msg.ad.username</code>, <code>msg.ad.password</code>. Enable alternatives under <b>Advanced settings → Use custom input paths</b>. Stored custom input paths are ignored when this option is off. Empty fields use their respective defaults.</p>
+<p>Enter a path relative to <code>msg</code>, such as <code>payload.username</code>, not a username, password or other input value. An initial <code>msg.</code> is optional. Malformed active paths are marked invalid in the editor.</p>
+<p>The <b>Output path</b> is independent and remains effective when custom input paths are off. An empty field means <code>msg.payload</code>. Use <code>ad.result</code> to retain the original payload. The compact path display in the dialog shows the effective paths.</p>
+<h3>Grouped settings</h3>
+<p>Group boxes collect related settings. Dependent fields follow the current editor configuration; hiding them preserves their saved values. Message overrides still apply at runtime. Temporarily enable the controlling option to edit an inactive fallback value.</p>
+
+<p>TLS options come exclusively from the AD configuration; without custom TLS settings, Node.js defaults apply. <code>msg.tlsOptions</code> is ignored and removed before forwarding.</p>
+<h3>Error output</h3><p>On errors, <code>msg.error</code> is also set. The result additionally contains <code>error</code> at the configured output path (default <code>msg.payload.error</code>). <code>msg.error</code> remains fixed even with a custom output path.</p>
+</script>

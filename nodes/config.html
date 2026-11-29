@@ -1,0 +1,216 @@
+<script type="text/javascript" src="resources/@hansolo72/node-red-activedirectory/hansolo-ad-editor.js"></script>
+<link rel="stylesheet" href="resources/@hansolo72/node-red-activedirectory/hansolo-ad-editor.css">
+<script type="text/javascript">
+(function () {
+
+    RED.nodes.registerType('ms-ad-config', {
+      category: 'config',
+      defaults: {
+        name: {
+          value: "",
+          required: true
+        },
+        protocol: {
+          value: "ldaps",
+          required: true,
+          validate: function (v) { return v === 'ldap' || v === 'ldaps'; }
+        },
+        host: {
+          value: "",
+          required: true,
+          validate: function (v) {
+            var host = String(v || '').trim();
+            return host.length > 0 && host.length <= 253 && host.replace(/\.$/, '').split('.').every(function (label) { return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(label); });
+          }
+        },
+        port: {
+          value: "",
+          validate: function (v) { var port = String(v == null ? '' : v).trim(); return !port || (/^\d+$/.test(port) && Number(port) >= 1 && Number(port) <= 65535); }
+        },
+        baseDN: {
+          value: ""
+        },
+        tlsEnabled: {
+          value: false
+        },
+        rejectUnauthorized: {
+          value: true
+        },
+        tlsServername: {
+          value: ""
+        },
+        caCert: {
+          value: ""
+        },
+        caCertPath: {
+          value: ""
+        }
+      },
+      credentials: {
+        username: {
+          type: "text",
+          required: true
+        },
+        password: {
+          type: "password",
+          required: true
+        }
+      },
+      oneditprepare: function () {
+        var node = this;
+        HanSoloAdEditor.prepareDependencies("ms-ad-config");
+        function updatePortHint() { $('#node-config-input-port').attr('placeholder', $('#node-config-input-protocol').val() === 'ldap' ? '389' : '636'); }
+        $('#node-config-input-protocol').on('change', updatePortHint);
+        updatePortHint();
+
+        function showTestResult(message, isError) {
+          var result = $('#node-config-input-testResult');
+          var output = $('#node-config-input-testResultOutput');
+
+          output.text(message);
+          result.css('border-left', isError ? '4px solid #d6615f' : '4px solid #8fbb6c');
+          result.show();
+        }
+
+        $('#node-config-input-testConnection').on('click', function (event) {
+          event.preventDefault();
+
+          var button = $(this);
+          var oldText = button.html();
+          var data = {
+            id: node.id,
+            name: $('#node-config-input-name').val(),
+            protocol: $('#node-config-input-protocol').val(),
+            host: $('#node-config-input-host').val(),
+            port: $('#node-config-input-port').val(),
+            baseDN: $('#node-config-input-baseDN').val(),
+            tlsEnabled: $('#node-config-input-tlsEnabled').is(':checked'),
+            rejectUnauthorized: $('#node-config-input-rejectUnauthorized').is(':checked'),
+            tlsServername: $('#node-config-input-tlsServername').val(),
+            caCert: $('#node-config-input-caCert').val(),
+            caCertPath: $('#node-config-input-caCertPath').val(),
+            username: $('#node-config-input-username').val(),
+            password: $('#node-config-input-password').val()
+          };
+
+          button.addClass('disabled');
+          button.html('<i class="fa fa-spinner fa-spin"></i> Testing...');
+          showTestResult('Testing Active Directory connection...', false);
+
+          $.ajax({
+            url: 'ms-ad/config/test',
+            type: 'POST',
+            data: JSON.stringify(data),
+            contentType: 'application/json; charset=utf-8',
+            success: function (response) {
+              showTestResult(JSON.stringify(response, null, 2), false);
+              RED.notify('Active Directory connection test succeeded', 'success');
+            },
+            error: function (xhr) {
+              var response = xhr.responseJSON || { error: { message: xhr.responseText || 'Connection test failed' } };
+              showTestResult(JSON.stringify(response, null, 2), true);
+              RED.notify('Active Directory connection test failed', 'error');
+            },
+            complete: function () {
+              button.removeClass('disabled');
+              button.html(oldText);
+            }
+          });
+        });
+      },
+      label: function () {
+        return this.name || HanSoloAdEditor.text("config", "palette.active_directory", "Active Directory");
+      }
+    });
+})();
+</script>
+
+<script type="text/x-red" data-template-name="ms-ad-config">
+  <div class="form-row hansolo-ad-inline-row">
+    <label for="node-config-input-name" data-i18n="[html]hansoloAd.labels.name"><i class="fa fa-tag"></i> Name</label>
+    <input type="text" id="node-config-input-name" placeholder="Name" data-i18n="[placeholder]hansoloAd.placeholders.name">
+  </div>
+
+  <fieldset class="hansolo-ad-group">
+    <legend data-i18n="[html]hansoloAd.headings.active_directory">Active Directory</legend>
+    <div class="form-row hansolo-ad-inline-row">
+      <label for="node-config-input-protocol" data-i18n="hansoloAd.labels.protocol">Protocol</label>
+      <select id="node-config-input-protocol"><option value="ldaps">LDAPS</option><option value="ldap">LDAP</option></select>
+    </div>
+    <div class="form-row hansolo-ad-inline-row">
+      <label for="node-config-input-host" data-i18n="hansoloAd.labels.host">Domain / DC</label>
+      <input type="text" id="node-config-input-host" placeholder="dc01.example.com">
+    </div>
+    <div class="form-row hansolo-ad-inline-row">
+      <label for="node-config-input-port" data-i18n="hansoloAd.labels.port">Port (optional)</label>
+      <input type="text" inputmode="numeric" id="node-config-input-port" placeholder="636">
+    </div>
+
+    <div class="form-row hansolo-ad-inline-row">
+      <label for="node-config-input-baseDN" data-i18n="[html]hansoloAd.labels.base_dn"><i class="fa fa-sitemap"></i> Base DN</label>
+      <input type="text" id="node-config-input-baseDN" placeholder="DC=example,DC=com (optional, auto-detected if empty)" data-i18n="[placeholder]hansoloAd.placeholders.dc_example_dc_com_optional_auto_detected_if_empty">
+    </div>
+  </fieldset>
+
+  <fieldset class="hansolo-ad-group">
+    <legend data-i18n="[html]hansoloAd.headings.ldaps_tls">LDAPS / TLS</legend>
+    <div class="form-row hansolo-ad-checkbox-row">
+      <label class="hansolo-ad-checkbox-label" for="node-config-input-tlsEnabled">
+        <input type="checkbox" id="node-config-input-tlsEnabled">
+        <span data-i18n="hansoloAd.texts.use_custom_tls_options">Use custom TLS options</span>
+      </label>
+    </div>
+
+    <div id="ms-ad-config-custom-tls" data-ad-visible="customTls" hidden>
+      <div class="form-row hansolo-ad-checkbox-row">
+        <label class="hansolo-ad-checkbox-label" for="node-config-input-rejectUnauthorized">
+          <input type="checkbox" id="node-config-input-rejectUnauthorized">
+          <span data-i18n="hansoloAd.texts.reject_unauthorized_certificates">Reject unauthorized certificates</span>
+        </label>
+      </div>
+
+      <div class="form-row hansolo-ad-inline-row">
+        <label for="node-config-input-tlsServername" data-i18n="[html]hansoloAd.labels.tls_name"><i class="fa fa-server"></i> TLS Name</label>
+        <input type="text" id="node-config-input-tlsServername" placeholder="dc01.example.com" data-i18n="[placeholder]hansoloAd.placeholders.dc01_example_com">
+      </div>
+
+      <div class="form-row hansolo-ad-inline-row">
+        <label for="node-config-input-caCert" data-i18n="[html]hansoloAd.labels.ca_cert"><i class="fa fa-certificate"></i> CA Cert</label>
+        <textarea id="node-config-input-caCert"
+        rows="10"
+        class="hansolo-ad-certificate"
+        placeholder="-----BEGIN CERTIFICATE-----&#10;...&#10;-----END CERTIFICATE-----" data-i18n="[placeholder]hansoloAd.placeholders.begin_certificate_end_certificate"></textarea>
+      </div>
+
+      <div class="form-row hansolo-ad-inline-row">
+        <label for="node-config-input-caCertPath" data-i18n="[html]hansoloAd.labels.ca_cert_path"><i class="fa fa-file-text-o"></i> CA Cert Path</label>
+        <input type="text" id="node-config-input-caCertPath" placeholder="/path/to/ad-root-ca.pem" data-i18n="[placeholder]hansoloAd.placeholders.path_to_ad_root_ca_pem">
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="hansolo-ad-group">
+    <legend data-i18n="[html]hansoloAd.headings.credentials">Credentials</legend>
+    <div class="form-row hansolo-ad-inline-row">
+      <label for="node-config-input-username" data-i18n="[html]hansoloAd.labels.username"><i class="fa fa-user"></i> Username</label>
+      <input type="text" id="node-config-input-username" placeholder="service-user@example.com" data-i18n="[placeholder]hansoloAd.placeholders.service_user_example_com">
+    </div>
+
+    <div class="form-row hansolo-ad-inline-row">
+      <label for="node-config-input-password" data-i18n="[html]hansoloAd.labels.password"><i class="fa fa-key"></i> Password</label>
+      <input type="password" id="node-config-input-password">
+    </div>
+  </fieldset>
+
+  <fieldset class="hansolo-ad-group">
+    <legend data-i18n="[html]hansoloAd.headings.connection_test">Connection Test</legend>
+    <div class="form-row">
+      <label>&nbsp;</label>
+      <a href="#" class="red-ui-button" id="node-config-input-testConnection" data-i18n="[html]hansoloAd.buttons.test_connection"><i class="fa fa-plug"></i> Test connection</a>
+    </div>
+
+    <div class="form-tips hansolo-ad-form-tips" id="node-config-input-testResult" style="display:none; margin-top:8px; padding:8px;">
+      <pre id="node-config-input-testResultOutput" style="white-space:pre-wrap; margin:0;"></pre>
+    </div>
+  </fieldset>
+</script>
